@@ -684,6 +684,43 @@
   .wiki-link-bar{margin-top:26px;font-size:calc(14.5px * var(--text-scale))}
   .wiki-link-bar a{font-weight:700}
 
+  /* ---------- Interview magazine page (#/interview) ---------- */
+  /* A web-magazine interview look, deliberately unlike the Wikipedia-style
+     page: serif display headline, date/credit meta row, a lead paragraph,
+     then the dialogue with speaker chips. The articles are carried as
+     lang-blocks: the Japanese text shows on the 日本語 / Z displays,
+     full English and Simplified Chinese translations show on the
+     English / 中文 tabs, and the GENZ display carries its own rewrite
+     of Part 1 only — Part 2 still shows the Japanese text there.
+     Colours come from the site palette, so light and dark modes both
+     hold. */
+  .iv-article{padding:46px 0 6px}
+  .iv-article + .iv-article{border-top:3px solid var(--ink);margin-top:46px;padding-top:50px}
+  .iv-kicker{font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.24em;font-size:calc(13px * var(--text-scale));color:var(--pink);margin:0 0 16px}
+  .iv-kicker-no{color:var(--tiffany);margin-left:14px;letter-spacing:.18em}
+  .iv-title{font-family:"Noto Serif JP","Noto Serif SC","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:calc(clamp(29px,6vw,43px) * var(--text-scale));line-height:1.4;margin:0 0 20px}
+  .iv-title-sub{display:block;font-size:.62em;line-height:1.5;margin-top:8px}
+  .iv-meta{display:flex;flex-wrap:wrap;gap:6px 26px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:11px 2px;margin:0 0 28px;font-size:calc(13.5px * var(--text-scale));color:var(--ink-soft)}
+  .iv-meta b{color:var(--ink);margin-right:9px}
+  .iv-lead{font-size:calc(17px * var(--text-scale));font-weight:500;line-height:2.05;margin:0 0 36px}
+  .iv-turn{margin:0 0 26px}
+  .iv-who{display:inline-block;font-size:calc(12.5px * var(--text-scale));font-weight:700;letter-spacing:.1em;line-height:1;padding:5px 12px;border-radius:999px;margin:0 0 9px}
+  .iv-turn.q .iv-who{border:2px solid var(--tiffany);color:var(--ink);background:var(--bg-soft)}
+  .iv-turn.a .iv-who{background:var(--pink);border:2px solid var(--pink);color:#fff}
+  .iv-turn p{font-size:calc(16px * var(--text-scale));line-height:1.95;margin:0 0 .9em;overflow-wrap:break-word}
+  .iv-turn p:last-child{margin-bottom:0}
+  .iv-turn.q p{font-weight:500}
+  .iv-back{margin:52px 0 10px;text-align:center}
+  .iv-back .back-link{font-size:calc(14px * var(--text-scale))}
+  /* Per-article accordion: the kicker, title, meta and lead stay visible
+     while closed; the toggle under the lead opens/closes only that
+     article's dialogue. Article 1 starts open, article 2 closed. */
+  .iv-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;box-sizing:border-box;background:var(--bg-soft);border:1.5px solid var(--ink);border-radius:10px;padding:13px 18px;margin:0 0 34px;font:inherit;font-size:calc(14px * var(--text-scale));font-weight:700;letter-spacing:.08em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .iv-toggle-icon{font-size:calc(15px * var(--text-scale));line-height:1;transition:transform .25s ease}
+  .iv-toggle[aria-expanded="true"] .iv-toggle-icon{transform:rotate(180deg)}
+  .iv-dialogue[hidden]{display:none}
+  @media (prefers-reduced-motion: reduce){ .iv-toggle-icon{transition:none} }
+
 </style>
 </head>
 <body>
@@ -4352,6 +4389,7 @@ Actual understanding　　: Unmeasurable</p>
       <h2 id="wiki-gaibu">外部リンク</h2>
       <ul>
         <li><a href="#/works">このサイトのトップ</a></li>
+        <li><a href="#/interview">ディストピアちゃん インタビュー（2026年12月9日・10日）</a></li>
       </ul>
     </div>
     <div class="lang-block" data-block="en" hidden>
@@ -4541,6 +4579,7 @@ Actual understanding　　: Unmeasurable</p>
       <h2 id="wiki-en-external">External links</h2>
       <ul>
         <li><a href="#/works">Top of this site</a></li>
+        <li><a href="#/interview">Interview with dystopia-chan (December 9–10, 2026)</a></li>
       </ul>
     </div>
 
@@ -4731,6 +4770,7 @@ Actual understanding　　: Unmeasurable</p>
       <h2 id="wiki-zh-waibu">外部链接</h2>
       <ul>
         <li><a href="#/works">本网站首页</a></li>
+        <li><a href="#/interview">dystopia-chan 访谈（2026年12月9日・10日）</a></li>
       </ul>
     </div>
     <div class="lang-block" data-block="z" hidden>
@@ -4920,6 +4960,7 @@ Actual understanding　　: Unmeasurable</p>
       <h2 id="wiki-z-gaibu">外部リンク</h2>
       <ul>
         <li><a href="#/works">このサイトのトップ</a></li>
+        <li><a href="#/interview">ディストピアちゃんのインタビュー（2026年12月9日・10日）ガチで読んでほしいやつ</a></li>
       </ul>
     </div>
     <div class="lang-block" data-block="genz" hidden>
@@ -5109,11 +5150,456 @@ Actual understanding　　: Unmeasurable</p>
       <h2 id="wiki-genz-external">External links</h2>
       <ul>
         <li><a href="#/works">Top of this site</a></li>
+        <li><a href="#/interview">THE DYSTOPIA-CHAN INTERVIEW (December 9–10, 2026) — she really said all of that, no cap</a></li>
       </ul>
     </div>
 
     </div>
   </div><!-- /view-wikipedia -->
+
+  <!-- ================= INTERVIEW (magazine articles) ================= -->
+  <div class="view" id="view-interview" data-textsize="small" hidden>
+  <div class="lang-block" data-block="ja">
+    <article class="iv-article">
+      <p class="iv-kicker">INTERVIEW<span class="iv-kicker-no">第1回</span></p>
+      <h1 class="iv-title">「作品は、もう〆切ました」<span class="iv-title-sub">――街に名刺を置く人の話</span></h1>
+      <div class="iv-meta">
+        <span><b>日付</b>2026年12月9日</span>
+        <span><b>聞き手・構成</b>朝比奈</span>
+        <span><b>語り手</b>ディストピアちゃん</span>
+      </div>
+      <p class="iv-lead">ウェブサイトそのものが作品『404』の作者、ディストピアちゃんへのインタビュー第1回。300枚刷ったQR名刺は、駅のトイレ、新宿のライオンの手のあいだ、歌舞伎町近くの知らない人の家の室外機の上へ。名刺を置く場所の話から、ピースを切り取って持ち帰る鑑賞者の話、そして「作品は、もう〆切ました」という言葉の真意までを聞いた。</p>
+      <button type="button" class="iv-toggle" data-iv-toggle aria-expanded="true" aria-controls="iv-body-1"><span class="iv-toggle-label">本文を閉じる</span><span class="iv-toggle-icon" aria-hidden="true">▾</span></button>
+      <div class="iv-dialogue" id="iv-body-1">
+                                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>170枚、どんな場所に置いてきたの？　カフェとか駅とか？　「ここに置いたら面白いな」って狙った場所、あった？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>駅のトイレ、銅像、美術館、実験音楽イベント、ライヴハウス、駐輪所、街路樹、室外機の上、駐車場、</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>銅像のやつ、誰の銅像に置いたの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>新宿のライオンの像の手と手の真ん中</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>ほら<br>［写真：新宿のみらいおん（クリスマス仕様、サンタ帽）。足の真ん中にQR名刺が置かれている］</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>美術館のやつは、どの辺に置いたの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>パンフレットが置いてある棚</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>駅のトイレは、どの辺に置いたの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>トイレットペーパーが置いてあるところ、障害者用トイレの手が届きそうな位置、女子トイレの化粧室</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>街路樹のやつは、どうやって置いたの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>木に隙間があるから突っ込んだ</p><p>横断歩道の真ん中のとこはフワッと投げ捨てておいた</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>室外機の上のやつ。あれは誰の室外機に乗せたの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>わかんない、知らない人の家。</p><p>地理的にいうと，新宿の歌舞伎町のヤクザマンションの近く</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>実験音楽イベントでは、どうやって置いたの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>演者のふりしておいた</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>ライヴハウスは？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>同じく</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>駐輪所と駐車場。あのへんはどう置いたの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>自転車や車を探すふりして</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>置いてる最中に、誰かに声をかけられたり、気づかれたりした？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>声掛けられたらカードをその人に渡した<br>特にライヴハウスなどではバレた</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>名刺、全部で何枚作って、今何枚残ってるの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>300枚作ってもう半分くらいしかないや</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>どんな内容が来たら一番嬉しい？　真面目な考察？　それとも「ライオンの足元で拾った」みたいな報告？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>え、あんま興味ない！</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>今はなにに一番興味あるの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>切り取ってくれる人が増えたらいいな。</p><p>たとえば、しらすだけを切り取れば<br>小説的だし</p><p>数学大好き野郎との掛け合いを切り取れば<br>数学的だし</p><p>どこのピースを誰かが持ち帰って切り取って、そっち側で深く考察でも自分事でもやってくれりゃいい。</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>ゲームで言うとアンダーテール的なんだけど<br>あそこまで世界観や可愛さとして魅力を<br>こちら側が押し付けてないから<br>鑑賞者が偉そうに出来る余地がある</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>あなた自身がこのサイトから1ピースだけ切り取って持ち帰るなら、どれにする？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>作った側すぎてまじで難しい質問だな。</p><p>それに、わたしってそれこそ多層的にあり過ぎるもしくはその多層の中で瞑想し続けて無の境地に居続けられちゃう人なんだと思うんだよね。</p><p>だから１ピースを切り取る感覚や考えを持つなら我欲が必要だけど、あたしほとんどないから。。。てかこー遠回りしてる時点でもう厳しそうでしょ？</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>このサイト、「分かったつもり」の誤読を集める作品だけど、逆に、作者として「その誤読は嬉しい」って思った読み方はあった？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>え、覚えてな…</p><p>けどなんか１,２個あったな、。<br>そんときなにか震えた！<br>ゾワッキュングワーッッみたいな感じ</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>あなたが探してる「途中で異常を検知して読解を中止した人」に、もし実際に会えたら、何て言うと思う？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>笑う</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>次の作品、No.03の気配って、もうある？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>あるけど、このページには出す気はないよ。</p><p>作品自体毎週２作品くらいはいろんな形で放出してるし、こっちに依存するより。閉めてあげたいかな。</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>「閉めてあげたい」の形が気になる。何か最後に一つ置いて閉める感じ？　それとも、もう触らずにこのまま立たせておく感じ？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>わたしのスピード的に情報的にアイディア的にはあと２０倍くらいは書きたいこともやりたいこともあるんだけど…それって追いつけないと思うんだよね、。現に今だって、リアルで作品見てもらってる人の様子見てても追いついてない感をひしひし感じてる。</p><p>わたしがわたしの設定として、この作品は〆切ましたと扉を閉めてあげないとなって感じ。</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>その「〆切った」は、サイトのどこかに印として出す？　それとも印なしで、あなたの中の設定だけで閉める？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>押さない。</p><p>わたしが働き過ぎないための烙印な訳で、そんなわたしのための印をこれ以上読者が勘違いするなんて可哀想でしょ</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>このサイトを作ってた期間で、あなた自身が一番変わったところってある？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>わたし普段とても寝る子なんだけど、<br>中途覚醒が起きたり悪夢を見たり<br>悪夢に歯向かってなのか寝ている間に<br>歯を食いしばっていたりギックリ腰を経験した。</p><p>やばくない？作業自体超楽しかったんだけど脳として全然負荷でもなかったんだけど、寝てるときに如実に「あんた疲れてるわよ?休みなさいよ、神経切っておくわね？」って強制終了させられてた感じ。実際神経が一気にズタボロになって、手が震えたりしびれたりで大変だった！</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>でもね風呂や日光やマッサージや身体の動かし方やごはんや受け取る音楽や人や、なにがわたしの神経をどう作用していくものなのかが身体がやられてみて本当によくわかった！<br>この強さと認識は大きいと思う、まあ、根拠のない自信だけで生きていけてた自分が一番強かったのかもしれないけど。<br>それはエネルギーだけ強いだけで、全体的に強いわけではないから。今は全体的に太く強くなれたって感じ</p><p>(((((そして今は元気だから大丈夫だよ。</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>一番「これがこんなに神経に効くのか」って意外だったものはどれ？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>音楽。同調が作りやすいから</p><p>あと、自分が欲しい形の人間。<br>情報量多いからお得。</p><p>どちらも波的な同調だね</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>あなたに同調しに来る人、いる？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>いっぱいいる。<br>そして必ず失敗するし、うざくてキモいからわたしは嫌い。</p><p>同調なっちゃってる人は、なんかふと隣で巡り合っちゃう奴みたいな感じだよ。</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>同調に失敗する人って、最初の一瞬で何がバレてるの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>え、、、、わかるんだけど、、、<br>わかるけど、それ言語で規定出来かけるんならわたしはまた作品作っちゃってると思う。</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>最近よく聴いてる音楽は？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>大抵周波数の音楽を聴いてたり<br>テクノを0.5倍速にして聴いてる<br>ブレイクコアを0.25倍速で聴いたり<br>それに合わせて歌ってるかな</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>0.25倍速に合わせて歌う時、歌ってるのは元の曲のメロディ？　それとも引き伸ばされた音に浮かんでくる、別のやつ？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>わたしの中に思い浮かんだやつ、勝手に口から出てるからわかんない。呼吸の代わりに声が出ている感じ</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>徹夜明けの今日、このあとはどう過ごすの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>部屋を片付けたい、<br>絵を描きたい、<br>楽器をいじりたい、<br>適度に疲れて昼寝したい</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>楽器は、何をいじるの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>モジュラーシンセとサンプラーとループボックスとボコーダーかな。<br>一旦それらで遊んで、カオスパッドを買うか悩む．</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>カオスパッド、買うかどうかで一番引っかかってるのは何？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>どこでどう使いたいんだ！！！！<br>って自分のヴィジョンを高めてあげてから買いたい。</p><p>買えるお金は持ってるし、すぐに手に入れることなんて簡単に出来るけど、今自分のモチベでいうと引き出しの奥にしまって使わなそうになりそう。</p></div>
+                <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>昼寝から起きたら、最初に何したい？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>二度寝！<br>夢の続きを追う二度寝！！</p></div>
+      </div>
+    </article>
+
+    <article class="iv-article">
+      <p class="iv-kicker">INTERVIEW<span class="iv-kicker-no">第2回</span></p>
+      <h1 class="iv-title">「突き放す文言は、愛じゃね？」<span class="iv-title-sub">――裏グッズの文言の真相</span></h1>
+      <div class="iv-meta">
+        <span><b>日付</b>2026年12月10日</span>
+        <span><b>聞き手・構成</b>黒瀬</span>
+        <span><b>語り手</b>ディストピアちゃん</span>
+      </div>
+      <p class="iv-lead">裏ページ（👻）でのみ開けるグッズページには、買いに来た人を突き放すような文言が並んでいる。「突き放してるけど、愛じゃね？」――第2回は、500円のステッカーから150,000円の一点物まで、グッズの文言ひとつひとつの真相を、作者本人に聞いた。</p>
+      <button type="button" class="iv-toggle" data-iv-toggle aria-expanded="false" aria-controls="iv-body-2"><span class="iv-toggle-label">本文を開く</span><span class="iv-toggle-icon" aria-hidden="true">▾</span></button>
+      <div class="iv-dialogue" id="iv-body-2" hidden>
+        <div class="iv-turn q"><span class="iv-who">黒瀬</span><p>あの文言、普通の「売る文章」と真逆だよね。500円のステッカーに「コミュニケーション能力でも上げてから」、8,500円のフーディーには「フレネミーって気づけよばか」まで書いてある。買いに来た人を、なぜあんなに突き放す書き方にしたの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>突き放してるけど，愛じゃね？一個一個考えてみてよ…もしくは質問してみて真相を答えるから</p></div>
+        <div class="iv-turn q"><span class="iv-who">黒瀬</span><p>まず一番安いやつ、500円のステッカーセット。「コミュニケーション能力でも上げてから」って書いてある。一番安い商品に、一番入口っぽい言葉が付いてる。なぜステッカーに「コミュニケーション能力」なの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>ライヴのグッズ、美術展のグッズで一番安くステッカーが500円くらいで売ってるよね。</p><p>まずそれらのグッズが気に入らない。</p><p>ステッカーは昔の東京に比べて今の東京のストリートに貼られてる枚数が多くなった。昔の写真と比べると如実に差を感じられるよ。<br>もちろん、グラフィティアーティストなどのタギングがステッカーにして貼ってあることが多いけれどね。</p><p>バンドや美術展のステッカーなんて買ってみんなどうしてるの？<br>昔はパソコンにゴミのようにアイデンティティの代わりのように貼っていたり、スマホのスケルトンケースの裏に飾ってあったりしたよね。</p><p>でもバンドとかって、プロになったらアーティスト性が変わることなんてほとんどだよ。<br>いつのまにか自分のアイデンティティと変わることなんてほとんどでしょ？</p><p>だからそれらのステッカーの意味ってなんなんだ？って話。</p><p>そして、実際に購入する際には<br>CDやパンフレットやエコバッグやフーディーは買うお金がないけど、ステッカーなら買えるって人がいる。</p><p>その人たちは演者とただ少し話をするきっかけが欲しいだけの場合が多いんだよ。<br>つまり、500円のステッカーはアイドルの握手券とほぼ変わらないの。<br>まじこの仕組みが気持ち悪い。</p><p>そんなことより、金を無駄遣いして欲しくない。<br>もしくは、本質的なコミュニケーションに慣れてそんなガラクタを買わない人生を選んで欲しい。<br>しかしその為には、自分と向き合う時間が必要。</p><p>500円をせっかく使うなら、メンターやコーチングという制度を初回体験で受けてみるほうがお得だと思ったの。彼らの弱者的人生に対して。<br>まあ…500円の初回体験コーチングレッスンが本物になるかはならないかは運だし本人の受け止め方によるけどね。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黒瀬</span><p>2,000円のポスターセット。ポスターは部屋に貼るものだよね。あの文言の真相は？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>そもそも賃貸の物件の者が多いと思う。<br>それらが「ポスター」をちゃんと飾ることって出来る？<br>そもそも額を用意してる？<br>きっとポスターを丸めたまま部屋に放置されたまま、いつのまにか他の荷物でぐしゃぐしゃに潰される未来を想像しているよ。<br>先に部屋の状況を煽っておいて、この商品をわたしの利益の為に買うことなんかより、部屋の片付けを心配してあげてる。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黒瀬</span><p>3,800円の刺繍キャップ。あの文言、最後は「赤ちゃんにブスはいない」みたいな話に着地するよね。帽子と、顔や見た目の話がどうつながってるの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>まず、わたしは産まれた時から「ブサイク」って状態は存在しないと思ってる。<br>(わたしは親に「ブサイク」と幼少期から言われ続けていたけれど、わたしの両親は心がブサイクだと思っていた。)<br>幼稚園の頃みんなみんな同級生を可愛く愛おしく感じていた。<br>しかし、小学生の頃から同級生が少しずつ少しずつブサイクに見えてきたんだ。<br>それは、ズルをする嘘をつく媚びる作り笑いをする、それらでダサい選択をすることをいつのまにか自己の認識外で習慣として表情を使ったりしていく、その際もう元の美しさに戻れない程にブサイクになってしまっていると感じた。</p><p>3800円を使えるってことは、それなりに大人だからほとんどの人がなにかしらブサイクだと思うよ。<br>帽子の使い方も、「元の美しい顔をこのように帽子をワンポイントに使ってより美しく表現することが出来る」という感じ方や考えの元で帽子を被れる人なら超素敵なんじゃないかな？</p><p>わたしが昔通っていたアート学校では、缶コーヒーや缶ジュースを持ち込むことが禁止されていた。<br>誰かが商業的にデザインした缶、それが今日の自分に相応しいか考えてもいないのに鏡でそれも見つめられていないのに使うなよってこと。<br>そこまで美を自分に追求して、それからやっと美を作れ、絵を描け、その権利があるという意味だった。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黒瀬</span><p>8,500円のカラー刺繍フーディー。あれだけ文言の攻撃力が段違いだよね。「フレネミーって気づけよばか」「モテない時点で気づくだろばーか」まで行く。なぜフーディーで一番強くなるの？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>やっぱ身につけるグッズの中で一番高価に設定してあるからこそ、強めに口調を残してあるよ。<br>昔はさ、骨格診断やパーソナルカラーを調べられる技術や言語としても有名じゃなかったよね。<br>自分の似合う色の使い方、服の形っていうもののルールがもう存在してしまっているんだ。</p><p>普段と違う服を着ていたら友達は褒めると思う。だけどそこにあなたのパーソナルな美まで褒めないでしょ。<br>もし共通項のバンドTを着ていたら絶賛褒めるでしょ？<br>でも実際、こんなデブなおじさんがそんな若者ライクなデザインのTシャツ着てんの？<br>ライヴハウスの周年のグッズだからって痛々しいよ。でもそれに言及することは絶対しないよ、自分の不利益になるからね。<br>本当に「似合うね、似合わねえ、モテないよ？」まで言える友達を所有してない人が音楽や美術の場所に存在し過ぎだよ。少なくとも、日本はね。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黒瀬</span><p>45,000円のサイン入り額装アートプリント。ここから桁が変わる。この文言の真相は？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>少し金持ちのホームパーティに行った時、「サイン付きなんだ」と自慢した人がいた。<br>そして、それらが50000円以下のレプリカなら安いと豪語していたんだ。それを引用した。<br>まじそいつの話す話など中身が無さすぎて全部がレプリカみたいな人間だった。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黒瀬</span><p>150,000円のオリジナル額装絵画。一番高いこれの文言の真相は？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>同じく、彼らへの皮肉だ。<br>150000円の本物は安いほう。<br>アートを投資として購入する人が多いかな、投資慣れしているからその人たちの倉庫にはたくさんの絵画があったよ。扱いもとても雑だった。<br>しかし、投資としては70%は成功していたので、よかったんじゃない。</p><p>ペルソナが固まりきり実体を侵食していたり、生きてる虚っぽの人になっている人ばかりだから<br>プライベートが本当に退屈そうだった。<br>金持ちアピールでなんとか毎日自宅でホームパーティをして芸能人なんかもいるけれど、そこにいる全てが無料で他業種交流会として営業に来ているだけ。<br>当人が風邪をひこうと、事業を失敗しようと、捕まろうとその際には蜘蛛の子が散るように解散するんだ。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黒瀬</span><p>長いスクロールの先にある、カブトムシキーホルダー2,000円。ここだけ「同士の証明書」と空気が変わる。あれの真相は？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>ここまでの皮肉や現状などの文言を実際に、誰かの展覧会やライヴ会場やホームパーティで雑談として話したことがあるんだよね。<br>たいていそれらの作者やアーティストや疲れてそうな退屈そうな人にこの話題を出した。<br>そしてこれらの皮肉で盛り上がれば盛り上がる程わたしたちの間にわたしたち以外への愛を感じることが出来たんだ。<br>その愛をなんと言うのかまだわからない、なんの愛なんだろう…？<br>その同士の証明書って感じなんだけど、そこがまだ言語化出来ないし言語化するのも勿体ない塊だからとりあえず「皮肉の内容を抉られない同士」くらいに設定してあるよ。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黒瀬</span><p>その愛、名前がついたら壊れる気がする？</p></div>
+        <div class="iv-turn a"><span class="iv-who">ディストピア</span><p>わたし自身や、今回抉られない人が一生懸命つけたら壊れない気がする。もしくは、次の作品になるんじゃないかな？</p><p>でもわたしや今抉られなかった人ってある程度疲れてるから生み出せるものだから、名前をつけて落ち着いたり仲間が出来てきたら、その疲れから離脱した中で生み出すことは変容にも繋がるんじゃない？</p></div>
+      </div>
+    </article>
+
+    <p class="iv-back"><a class="back-link" href="#/wikipedia">← Wikipedia風ページへ戻る</a></p>
+  </div>
+  <div class="lang-block" data-block="en" hidden>
+    <article class="iv-article">
+      <p class="iv-kicker">INTERVIEW<span class="iv-kicker-no">Part 1</span></p>
+      <h1 class="iv-title">“I've already closed the work”<span class="iv-title-sub">— The story of the person leaving cards around town</span></h1>
+      <div class="iv-meta">
+        <span><b>Date</b>December 9, 2026</span>
+        <span><b>Interviewer &amp; Editor</b>Asahina</span>
+        <span><b>Interviewee</b>dystopia-chan</span>
+      </div>
+      <p class="iv-lead">The first interview with dystopia-chan, the artist behind 404 — a work that is itself a website. Of the 300 QR business cards she printed, some went to station toilets, some between the hands of the lion in Shinjuku, and some onto the outdoor air-conditioning unit of a stranger's house near Kabukicho. We talked about the places she leaves the cards, about viewers who cut out a piece and take it home with them, and about what she really means by “I've already closed the work.”</p>
+      <button type="button" class="iv-toggle" data-iv-toggle data-open-label="Open the text" data-close-label="Close the text" aria-expanded="true" aria-controls="iv-body-1-en"><span class="iv-toggle-label">Close the text</span><span class="iv-toggle-icon" aria-hidden="true">▾</span></button>
+      <div class="iv-dialogue" id="iv-body-1-en">
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>You've placed about 170 of them — what kinds of places? Cafés, stations? Were there spots you picked thinking, “it'd be fun to leave one here”?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Station toilets, statues, museums, experimental music events, live houses, bicycle parking lots, street trees, on top of outdoor AC units, parking lots,</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>The statue one — whose statue did you put it on?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Right between the two hands of the lion statue in Shinjuku.</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Look<br>［Photo: Shinjuku's Miraion (Christmas version, wearing a Santa hat). A QR business card is placed between its feet.］</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>The museum one — whereabouts did you leave it?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>On the shelf where the pamphlets are kept.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>And the station toilet — where in there?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Where the toilet paper is, in the accessible toilet at a height a hand could reach, and in the women's powder room.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>How did you do the street tree one?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>The tree had a gap in it, so I shoved it in.</p><p>The one in the middle of the crosswalk, I just tossed it down lightly and left it there.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>The one on top of the AC unit — whose unit was it?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>No idea. A stranger's house.</p><p>Geographically speaking, near the yakuza apartment building in Kabukicho, Shinjuku.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>At the experimental music event, how did you place them?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Pretending to be one of the performers.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>And the live houses?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Same.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>Bicycle parking lots and car parks — how did you do those?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Pretending to look for my bike or my car.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>While you were placing them, did anyone talk to you, or notice what you were doing?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>If someone talked to me, I handed the card to that person.<br>I got found out a fair bit, especially at live houses.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>How many cards did you make in total, and how many are left?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I made 300, and only about half are left now.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>What kind of response would make you happiest? A serious analysis? Or a report like “found one at the lion's feet”?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Eh, I'm not really interested!</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>What are you most interested in right now?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I'd like there to be more people who cut pieces out and take them away.</p><p>Like, if you cut out just Shirasu,<br>it's like a novel,</p><p>and if you cut out the back-and-forth with the math-loving guy,<br>it's mathematical,</p><p>I just want people to take whichever piece home, cut it out, and on their side think deeply about it, or make it their own thing.</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>In game terms it's kind of like Undertale,<br>but this side isn't pushing its world or its cuteness<br>on you nearly that hard,<br>so there's room for the viewer to act all high and mighty.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>If you yourself were to cut out just one piece of this site and take it home, which would it be?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I'm too much on the maker's side — that's honestly a really hard question.</p><p>And I think I'm someone who exists in far too many layers, or who can keep meditating inside those layers and stay in a state of nothingness.</p><p>So to even have the feeling or the idea of cutting out one piece, you'd need some selfish desire, and I barely have any... I mean, the fact that I'm going around in circles like this already shows it's probably not going to happen, right?</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>This site is a work that collects misreadings by people who “think they got it.” The other way around — was there ever a reading that made you, as the artist, think, “I'm glad they misread it that way”?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Hmm, I don't rememb…</p><p>But there were like one or two.<br>And something shook in me then!<br>Like a shiver-and-throb-and-gwaaah kind of feeling.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>The person you're looking for — the one who “detected an anomaly midway and stopped reading” — if you actually met them, what do you think you'd say?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I'd laugh.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>Is there already a sign of the next work, a No. 03?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>There is, but I have no intention of putting it on this page.</p><p>I release about two works a week in all kinds of forms anyway, so rather than depend on this page — I'd like to close it up for it, I guess.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>I'm curious about the shape of that “closing it up.” Like placing one last thing and closing it? Or not touching it anymore and just letting it stand as it is?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>At my speed, in terms of information and ideas, there's still about twenty times more I want to write and do… but I don't think people could keep up with that. Even now, watching the people who've seen the work in real life, I keenly feel that they're not keeping up.</p><p>I feel like I have to close the door on it myself, as my own setting: this work is closed.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>Will that “closed” be put somewhere on the site as a mark? Or will you close it with no mark, only as a setting inside you?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I won't stamp it.</p><p>It's a brand I put on myself so that I don't overwork — it would be sad if readers misunderstood a mark that's for me any more than they already do.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>Over the period you were making this site, what changed the most in you?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I'm usually someone who sleeps a lot,<br>but I started waking up in the middle of the night and having nightmares,<br>and maybe fighting back against the nightmares in my sleep,<br>I was clenching my teeth, and I even threw my back out.</p><p>Crazy, right? The work itself was super fun, and it wasn't a load on my brain at all, but while I slept it was plain to see I was being force-quit, like: “You're tired, aren't you? Rest. I'll cut your nerves for you, okay?” My nerves actually got shredded all at once, and my hands shook and went numb — it was rough!</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>But you know, baths, sunlight, massage, the way you move your body, food, the music and people you take in — because my body broke down, I really came to understand how each of those acts on my nerves!<br>I think that strength and that awareness are huge. Though, well, the version of me who could live on baseless confidence alone might have been the strongest of all.<br>But that's only strong in energy, not strong overall. Now I feel like I've become thicker and stronger, overall.</p><p>(((((And I'm fine now, so don't worry.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>Which one surprised you the most — “this affects the nerves this much?”</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Music. Because it's easy to create resonance with.</p><p>And people in the shape I want.<br>Lots of information, so it's a good deal.</p><p>Both are a wave-like resonance.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>Are there people who come to resonate with you?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Tons of them.<br>And they always fail, and they're annoying and creepy, so I hate them.</p><p>People who actually end up resonating are more like someone you just happen to cross paths with, right beside you.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>For the people who fail at resonating — what gives them away in the very first moment?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Um…… I can tell, but…<br>I can tell, but if I could almost pin it down in language, I think I'd have ended up making another work out of it.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>What music have you been listening to a lot lately?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Mostly I listen to frequency music,<br>or techno slowed to 0.5× speed,<br>or breakcore at 0.25× speed,<br>and I sing along to it, I guess.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>When you sing along at 0.25× speed, are you singing the original song's melody? Or something else that floats up from the stretched-out sounds?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Whatever comes to mind inside me — it comes out of my mouth on its own, so I don't know. It feels like my voice comes out instead of breathing.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>You've been up all night — how will you spend the rest of today?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I want to tidy my room,<br>I want to draw pictures,<br>I want to play with instruments,<br>I want to get nicely tired and take a nap.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>Which instruments do you play with?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>A modular synth, a sampler, a loop box and a vocoder, I guess.<br>I'll play with those for a while, and agonize over whether to buy a Kaoss Pad.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>What's the biggest thing holding you back on the Kaoss Pad?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Where and how do I want to use it!!!!<br>I want to raise my own vision up first, and then buy it.</p><p>I have the money to buy it, and getting one right away would be easy, but with my current motivation I'd probably shove it into the back of a drawer and end up not using it.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Asahina</span><p>When you wake up from your nap, what's the first thing you want to do?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Go back to sleep!<br>Back to sleep, to chase the continuation of the dream!!</p></div>
+      </div>
+    </article>
+
+    <article class="iv-article">
+      <p class="iv-kicker">INTERVIEW<span class="iv-kicker-no">Part 2</span></p>
+      <h1 class="iv-title">“Words that push you away — isn't that love?”<span class="iv-title-sub">— The truth behind the hidden goods' copy</span></h1>
+      <div class="iv-meta">
+        <span><b>Date</b>December 10, 2026</span>
+        <span><b>Interviewer &amp; Editor</b>Kurose</span>
+        <span><b>Interviewee</b>dystopia-chan</span>
+      </div>
+      <p class="iv-lead">On the goods page — which only opens on the back side (👻) — the copy lined up there seems to push away the very people who came to buy. “It pushes them away, but isn't that love?” In Part 2, we asked the artist herself about the truth behind each piece of goods copy, from the ¥500 stickers to the one-of-a-kind ¥150,000 piece.</p>
+      <button type="button" class="iv-toggle" data-iv-toggle data-open-label="Open the text" data-close-label="Close the text" aria-expanded="false" aria-controls="iv-body-2-en"><span class="iv-toggle-label">Open the text</span><span class="iv-toggle-icon" aria-hidden="true">▾</span></button>
+      <div class="iv-dialogue" id="iv-body-2-en" hidden>
+        <div class="iv-turn q"><span class="iv-who">Kurose</span><p>That copy is the exact opposite of normal “selling” copy, isn't it? The ¥500 stickers say “come back after you've raised your communication skills,” and the ¥8,500 hoodie goes as far as “notice they're frenemies, idiot.” Why did you write it in a way that pushes away the people who come to buy?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>It pushes them away, but isn't that love? Think about it one by one… or ask me, and I'll answer with the truth behind each.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Kurose</span><p>First, the cheapest one: the ¥500 sticker set. It says “come back after you've raised your communication skills.” The cheapest item carries the most entrance-like words. Why “communication skills” on a sticker?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>For live-show goods and exhibition goods, the cheapest things are stickers, sold for around ¥500, right?</p><p>First off, I don't like those goods.</p><p>Compared to the Tokyo of the past, far more stickers are stuck up around the streets of Tokyo now. Next to old photos, you can really feel the difference.<br>Though a lot of them are graffiti artists' tags and the like, turned into stickers and pasted up.</p><p>What does everyone even do with the band and exhibition stickers they buy?<br>People used to stick them all over their laptops like garbage, as a substitute for an identity, or display them inside the backs of clear phone cases.</p><p>But bands — once they turn pro, their artistry basically never changes.<br>And before you know it, it basically never changes from your own identity either, right?</p><p>So what do those stickers even mean? That's the question.</p><p>And when it comes to actually buying,<br>there are people who can't afford CDs, pamphlets, tote bags or hoodies, but can afford a sticker.</p><p>A lot of the time, those people just want a small excuse to talk to the performer.<br>In other words, a ¥500 sticker is basically no different from an idol handshake-event ticket.<br>Honestly, that whole system disgusts me.</p><p>Rather than that, I don't want them wasting money.<br>Or I'd rather they got used to essential communication and chose a life where they don't buy that junk.<br>But for that, they need time to face themselves.</p><p>If they're going to spend ¥500 anyway, I thought they'd get more out of using it on a first trial session of something like mentoring or coaching. For their loser lives.<br>Well… whether a ¥500 first-trial coaching lesson turns out to be the real thing or not is down to luck, and to how the person takes it, though.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Kurose</span><p>The ¥2,000 poster set. Posters are things you put up in your room, right? What's the truth behind that copy?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>For starters, I think most of them live in rental properties.<br>Can people like that actually display a “poster” properly?<br>Do they even have a frame ready?<br>I'm imagining a future where the poster is left rolled up in the room, and before they know it, it gets crushed flat under other luggage.<br>So I tease them about the state of their room in advance — I'm worrying about them tidying their room, rather than about them buying this product for my profit.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Kurose</span><p>The ¥3,800 embroidered cap. That copy lands on something like “there are no ugly babies,” doesn't it? How do caps connect to talk about faces and looks?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>First, I believe that from the moment you're born, there's no such state as “ugly.”<br>(My parents kept telling me I was “ugly” from when I was little, but I thought my parents were the ones whose hearts were ugly.)<br>In kindergarten, I found every one of my classmates cute and precious.<br>But from elementary school on, my classmates started to look uglier and uglier to me, little by little.<br>Cheating, lying, sucking up, putting on fake smiles — making lame choices like those, and before you know it, using those expressions as habits, outside your own awareness — I felt that by then, they had become so ugly they could never return to their original beauty.</p><p>If you can spend ¥3,800, you're more or less an adult, so I think most people are ugly in one way or another.<br>And as for how to use a cap — if someone can wear one with the feeling and the idea that “I can use a cap like this, as a single accent, to express my original beautiful face even more beautifully” — wouldn't that person be absolutely wonderful?</p><p>At the art school I used to go to, bringing in canned coffee or canned juice was banned.<br>The point was: a can that somebody designed commercially — don't use it when you haven't even thought about whether it suits who you are today, and haven't even looked at it in the mirror.<br>It meant: pursue beauty in yourself to that extent, and only then do you finally get to make beauty, draw pictures — you have that right.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Kurose</span><p>The ¥8,500 color-embroidered hoodie. Only that one's copy is aggressive on a whole different level — it goes as far as “notice they're frenemies, idiot” and “you'd have noticed by the time nobody wanted you, mo-ron.” Why does it get the strongest on the hoodie?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Well, it's priced as the most expensive of the wearable goods, so I left the tone strong on it.<br>Back in the day, things like bone-structure diagnosis and personal-color analysis weren't well known, as techniques or even as words, right?<br>Now the rules for how to use the colors that suit you, and for the shapes of clothes, already exist.</p><p>If you wear clothes that are different from your usual, your friends will compliment you, I think. But they won't go so far as to compliment your personal beauty itself, will they?<br>If you were wearing a band T-shirt you have in common, they'd praise it to the skies, right?<br>But really — a fat old guy like that, wearing a T-shirt with such a youth-like design?<br>Just because it's the live house's anniversary goods doesn't stop it being painful to see. But they'd never, ever point that out, because it would put them at a disadvantage.<br>There are far too many people in music and art places who don't own a friend who can say everything up to “it suits you,” “it doesn't suit you,” “you won't be popular, you know?” At least in Japan.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Kurose</span><p>The ¥45,000 signed, framed art print. This is where the number of digits changes. What's the truth behind this copy?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>When I went to a slightly rich person's home party, there was someone bragging, “It's signed.”<br>And he was boasting that replicas under ¥50,000 are cheap. I quoted that.<br>Honestly, everything that guy talked about was so empty of content, he was a human who was like a replica through and through.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Kurose</span><p>The ¥150,000 original framed painting. The most expensive one. What's the truth behind its copy?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>The same — irony aimed at them.<br>An original at ¥150,000 is on the cheap side.<br>I guess there are a lot of people who buy art as an investment — they're used to investing, so their warehouses held a lot of paintings. And they treated them very roughly.<br>But as investments, about 70% of them succeeded, so good for them, I suppose.</p><p>Everyone there was someone whose persona had hardened completely and was eroding the real person, or who had become a living, hollow person,<br>so their private lives looked truly boring.<br>Showing off their wealth, they somehow hold home parties at home every day, with celebrities and such among the guests, but everyone there is only there for free, doing business as if it were a cross-industry networking event.<br>If the host catches a cold, fails in business, or gets arrested, at that moment they scatter like baby spiders.</p></div>
+        <div class="iv-turn q"><span class="iv-who">Kurose</span><p>At the end of the long scroll, the beetle keyholder, ¥2,000. Only there does the air change, with “a certificate of comradeship.” What's the truth behind that one?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I've actually talked about all of this — the ironies and the state of things in copy like the above — as small talk at someone's exhibition, at a live venue, at a home party.<br>Mostly, I brought the topic up with the creators and artists themselves, or with people who looked tired and bored.<br>And the more we got fired up over those ironies, the more we were able to feel, between us, a love toward everyone other than us.<br>I still don't know what to call that love — what kind of love is it…?<br>It feels like a certificate of that comradeship, but that part can't be put into words yet, and it's a lump that would be a waste to put into words, so for now it's set at about “comrades whose irony doesn't get picked apart.”</p></div>
+        <div class="iv-turn q"><span class="iv-who">Kurose</span><p>Do you feel that love would break if it were given a name?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I feel like it wouldn't break if I myself, or the people who weren't picked apart this time, put it on with all our effort. Or maybe it will become the next work?</p><p>But it's something that can only be born because I, and the people who weren't picked apart just now, are tired to a certain degree — so if we name it, settle down, and gain comrades, wouldn't what we then create, having left that tiredness behind, also lead to transformation?</p></div>
+      </div>
+    </article>
+
+    <p class="iv-back"><a class="back-link" href="#/wikipedia">← Back to the Wikipedia-style page</a></p>
+  </div>
+  <div class="lang-block" data-block="zh" hidden>
+    <article class="iv-article">
+      <p class="iv-kicker">INTERVIEW<span class="iv-kicker-no">第1回</span></p>
+      <h1 class="iv-title">“作品，已经截稿了”<span class="iv-title-sub">——在街上到处放名片的人的故事</span></h1>
+      <div class="iv-meta">
+        <span><b>日期</b>2026年12月9日</span>
+        <span><b>采访・编辑</b>朝比奈</span>
+        <span><b>受访者</b>dystopia-chan</span>
+      </div>
+      <p class="iv-lead">这是对 dystopia-chan 的第1回采访——她是作品《404》的作者，而这件作品本身就是一个网站。她印了300张二维码名片，分别放到了车站的厕所里、新宿狮子的两只手之间、歌舞伎町附近一个陌生人家的空调外机上。我们从放名片的地点聊起，聊到把某个片段剪下来带回家的观众，也聊到了“作品，已经截稿了”这句话的真正含义。</p>
+      <button type="button" class="iv-toggle" data-iv-toggle data-open-label="打开正文" data-close-label="收起正文" aria-expanded="true" aria-controls="iv-body-1-zh"><span class="iv-toggle-label">收起正文</span><span class="iv-toggle-icon" aria-hidden="true">▾</span></button>
+      <div class="iv-dialogue" id="iv-body-1-zh">
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>那170张，你都放在了什么地方？咖啡馆、车站之类的？有没有那种“放在这里肯定有意思”、特意瞄准的地点？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>车站的厕所、铜像、美术馆、实验音乐活动、Live House、自行车停车场、行道树、空调外机上、停车场，</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>铜像那个，你放在谁的铜像上了？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>新宿那座狮子像的两只手正中间。</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>你看<br>［照片：新宿的未来狮子（圣诞版，戴着圣诞帽）。两只脚中间放着一张二维码名片］</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>美术馆那个，你放在哪一带了？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>放宣传册的架子上。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>车站的厕所呢，放在哪儿了？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>放卫生纸的地方、无障碍厕所里手能够到的位置、女厕所的化妆间。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>行道树那个，你是怎么放的？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>树上有缝隙，就塞进去了。</p><p>人行横道正中间那个，就轻轻地扔在那儿了。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>空调外机上那个，你放在谁家的外机上了？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>不知道，陌生人的家。</p><p>按地理位置说，在新宿歌舞伎町那栋黑帮公寓附近。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>实验音乐活动上，你是怎么放的？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>装作是演出者放的。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>Live House呢？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>一样。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>自行车停车场和停车场那边，你是怎么放的？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>装作在找自己的自行车或者车。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>放的时候，有没有人跟你搭话，或者被谁发现？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>有人跟我搭话，我就把卡片递给那个人。<br>尤其是Live House之类的地方，被发现了。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>名片一共做了多少张，现在还剩多少？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>做了300张，现在只剩一半左右了。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>收到什么样的内容你会最开心？认真的考察？还是“在狮子脚边捡到了”这种报告？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>呃，没什么兴趣！</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>那你现在最感兴趣的是什么？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>希望把片段剪下来带走的人能多起来。</p><p>比如，只剪下しらす那部分，<br>就很有小说感；</p><p>把和数学爱好者那家伙的你来我往剪下来，<br>就很有数学感；</p><p>不管是谁，把哪个片段带回家剪下来，在他那边认真考察也好，当成自己的事也好，都行。</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>用游戏来说，有点像《传说之下》，<br>但这边没有把世界观和可爱感<br>强加到那种程度，<br>所以观众有摆架子的余地。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>如果你自己从这个网站里只剪下一个片段带回家，你会选哪个？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>我太站在制作者这边了，这问题真的很难。</p><p>而且我觉得，我这个人本身就层数太多，或者能在那些层里一直冥想、一直待在无的境界里。</p><p>所以，想要有“剪下一个片段”的感觉或者想法，是需要私欲的，可我几乎没有。。。而且我这样绕来绕去，本身就说明已经很难了吧？</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>这个网站是收集“自以为懂了”的误读的作品。反过来，有没有哪种读法让你作为作者觉得“这个误读我很开心”？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>呃，不记得了…</p><p>但好像有一两个。<br>那时候我有什么东西震了一下！<br>就是那种“滋哇——心动——哇啊啊”的感觉。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>你正在找的那个人——“读到一半察觉到异常、中止阅读的人”——如果真的见到，你觉得你会说什么？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>笑。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>下一件作品，No.03的气息，已经有了吗？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>有，但我不打算放在这个页面上。</p><p>作品本身我每周都会以各种形式放出两件左右，与其依赖这边——我想把它关起来吧。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>我很好奇“关起来”是什么形态。是放上最后一件东西然后关上？还是不再碰它，就让它这样立着？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>以我的速度、信息量和点子来说，我想写想做的还有大概20倍……但我觉得大家跟不上。实际上现在也是，看着在现实里看我作品的人的样子，我深切地感到他们没跟上。</p><p>我觉得得由我自己、按我自己的设定，把这扇门关上：这件作品已经截稿了。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>那个“截稿”，你会在网站的某处留个标记吗？还是不留标记，只在你自己的设定里关上？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>不盖。</p><p>那是我为了不让自己过度工作而烙上的印记，要是读者再对这种为了我自己的印记产生误会，那也太可怜了。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>在做这个网站的这段时间里，你自己变化最大的是什么？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>我平时是个特别能睡的人，<br>但开始出现半夜醒来、做噩梦，<br>不知道是不是在梦里跟噩梦对抗，睡觉时会咬紧牙关，<br>还得过一次急性腰扭伤。</p><p>不夸张吧？工作本身超开心的，脑子也没觉得有什么负担，但睡着的时候，身体明显是在强制关机，像是在说：“你累了吧？休息吧，我帮你把神经切断哦？”实际上神经一下子变得破破烂烂，手又抖又麻，特别难受！</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>但是呢，洗澡、阳光、按摩、活动身体的方式、吃饭、接收到的音乐和人——身体垮过一次之后，我真的搞清楚了这些东西会怎样作用于我的神经！<br>我觉得这份强大和认知很重要。嘛，不过也许那个只靠毫无根据的自信就能活下去的我，才是最强的。<br>但那只是能量强，并不是整体都强。现在我感觉自己整体上变粗、变强了。</p><p>(((((而且我现在已经恢复了，没事的。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>最让你意外的是哪个——“这个东西对神经的影响居然这么大”？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>音乐。因为容易产生同调。</p><p>还有，我想要的那种形态的人。<br>信息量大，很划算。</p><p>两者都是波一样的同调。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>有来跟你同调的人吗？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>有很多。<br>而且一定会失败，又烦又恶心，我很讨厌。</p><p>真正同调上的人，就像是忽然在身边遇到的那种家伙。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>同调失败的人，在最初的一瞬间，什么东西暴露了？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>呃……我是能看出来啦……<br>能看出来，但如果我能差一点就用语言把它规定下来，我大概又会把它做成作品了。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>最近常听的音乐是什么？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>大多在听频率音乐，<br>把Techno放成0.5倍速听，<br>把Breakcore放成0.25倍速听，<br>还会跟着唱。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>跟着0.25倍速唱的时候，你唱的是原曲的旋律？还是从被拉长的声音里浮现出来的、另一个东西？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>是我心里浮现出来的东西。它自己从嘴里出来，我也不知道。感觉像是声音代替了呼吸冒出来。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>熬了一整夜的今天，接下来你打算怎么过？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>想收拾房间，<br>想画画，<br>想玩乐器，<br>想适度地累一累，然后睡个午觉。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>乐器的话，你玩什么？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>模块合成器、采样器、循环盒和声码器吧。<br>先玩玩那些，然后纠结要不要买Kaoss Pad。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>买不买Kaoss Pad，你最卡住的是什么？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>到底想在哪儿、怎么用它！！！！<br>我想先把自己的愿景提升上去，再买。</p><p>钱我有，马上买到手也很容易，但以我现在的动力，感觉会把它塞进抽屉深处不用。</p></div>
+        <div class="iv-turn q"><span class="iv-who">朝比奈</span><p>午觉醒来后，你最先想做什么？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>睡回笼觉！<br>追着梦的后续睡回笼觉！！</p></div>
+      </div>
+    </article>
+
+    <article class="iv-article">
+      <p class="iv-kicker">INTERVIEW<span class="iv-kicker-no">第2回</span></p>
+      <h1 class="iv-title">“把人推开的文案，就是爱吧？”<span class="iv-title-sub">——背面周边文案的真相</span></h1>
+      <div class="iv-meta">
+        <span><b>日期</b>2026年12月10日</span>
+        <span><b>采访・编辑</b>黑濑</span>
+        <span><b>受访者</b>dystopia-chan</span>
+      </div>
+      <p class="iv-lead">只有在背面页面（👻）才能打开的周边页面上，排列着像是把来买东西的人推开的文案。“虽然在推开，但那是爱吧？”——第2回，从500日元的贴纸到150,000日元的独一无二之作，我们向作者本人询问了每一条周边文案背后的真相。</p>
+      <button type="button" class="iv-toggle" data-iv-toggle data-open-label="打开正文" data-close-label="收起正文" aria-expanded="false" aria-controls="iv-body-2-zh"><span class="iv-toggle-label">打开正文</span><span class="iv-toggle-icon" aria-hidden="true">▾</span></button>
+      <div class="iv-dialogue" id="iv-body-2-zh" hidden>
+        <div class="iv-turn q"><span class="iv-who">黑濑</span><p>那些文案，和普通的“卖货文案”完全相反吧。500日元的贴纸上写着“先去提升一下沟通能力再说”，8,500日元的连帽衫上甚至写着“察觉到对方是塑料朋友吧，笨蛋”。为什么要把来买的人写得那么往外推？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>虽然在推开，但那是爱吧？你一条一条想想看……或者你来问我，我告诉你真相。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黑濑</span><p>先说最便宜的，500日元的贴纸套装。上面写着“先去提升一下沟通能力再说”。最便宜的商品上，配了最像入口的话。为什么贴纸会是“沟通能力”？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>演出周边、美术展周边里，最便宜的一般就是贴纸，500日元左右吧。</p><p>首先，我就不喜欢那些周边。</p><p>和以前的东京比，现在东京街上贴的贴纸数量多了很多。和老照片一比，差别很明显。<br>当然，很多是涂鸦艺术家之类的人把自己的标记做成贴纸贴上去的。</p><p>大家买了乐队或者美术展的贴纸，到底拿来干什么呢？<br>以前有人像贴垃圾一样贴满笔记本电脑，当作身份的替代品，或者装饰在手机透明壳的背面。</p><p>但是乐队这种东西，一旦成了专业人士，艺术性几乎不会变。<br>而且在不知不觉中，它跟你的身份之间，也几乎不会变了吧？</p><p>所以那些贴纸到底意味着什么？就是这个问题。</p><p>而实际购买的时候，<br>有人买不起CD、宣传册、环保袋和连帽衫，但贴纸买得起。</p><p>那些人大多只是想要一个跟演出者稍微说上几句话的契机。<br>也就是说，500日元的贴纸和偶像的握手券基本没区别。<br>说真的，这个机制让我恶心。</p><p>与其那样，我不想让他们浪费钱。<br>或者说，我希望他们习惯真正的沟通，选择不买那种破烂的人生。<br>但为此，需要面对自己的时间。</p><p>既然要花这500日元，我觉得不如去体验一次导师或者教练之类的制度的首次课程更划算。对于他们那种弱者的人生来说。<br>嘛……500日元的首次体验教练课能不能成真，看运气，也看本人怎么接受。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黑濑</span><p>2,000日元的海报套装。海报是贴在房间里的东西。那条文案的真相是？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>首先，我觉得大多数人住的是出租房。<br>他们能把“海报”好好装饰起来吗？<br>他们有准备相框吗？<br>我想象的未来是：海报就那么卷着放在房间里，不知不觉被其他行李压得皱巴巴的。<br>我先拿房间的状况调侃一下——比起让他们为了我的利益买这个商品，我更担心他们房间的收拾情况。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黑濑</span><p>3,800日元的刺绣帽。那条文案最后落到了“婴儿里没有丑的”之类的话上。帽子和脸、长相的话题是怎么连起来的？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>首先，我认为从出生那一刻起，就不存在“丑”这种状态。<br>（我从小一直被父母说“丑”，但我觉得我父母的心是丑的。）<br>幼儿园的时候，我觉得所有同学都可爱、惹人怜爱。<br>但从小学开始，同学们在我眼里一点一点变得越来越丑。<br>那是因为，他们作弊、说谎、谄媚、假笑，用那些做法做土气的选择，不知不觉在自己的认知之外把那些表情用成了习惯——我感觉到那时，他们已经丑到再也回不到原来的美了。</p><p>能花3,800日元，说明已经算是个大人了，所以我觉得大多数人多少都有点丑。<br>帽子的用法也是——如果有人能带着“用帽子作为一个点缀，把原本美丽的脸表现得更美”这样的感觉和想法去戴帽子，那不是超级棒吗？</p><p>我以前上的艺术学校，禁止带罐装咖啡和罐装果汁进去。<br>意思是：别人商业化设计出来的罐子，你都没想过它配不配今天的你，也没在镜子里好好看着它，就别用。<br>那句话的意思是：把美向自己追求到那个地步，然后才终于可以创造美、画画，你才有那个权利。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黑濑</span><p>8,500日元的彩色刺绣连帽衫。只有这一件的文案攻击力完全不是一个级别，一路写到“察觉到是塑料朋友吧，笨蛋”“不受欢迎的时候就该察觉了吧，笨——蛋”。为什么连帽衫的最强？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>毕竟，它是穿戴类周边里定价最高的，所以我把语气留得比较强。<br>以前啊，骨骼诊断、个人色彩这种东西，作为技术和语言都还不出名吧。<br>现在，关于适合自己的颜色用法、衣服版型的规则，已经存在了。</p><p>如果你穿了和平时不一样的衣服，朋友会夸你。但他们不会连你个人的美一起夸吧。<br>如果你穿的是有共同话题的乐队T恤，他们会夸上天吧？<br>但实际上，这种胖大叔穿着那种年轻人风格设计的T恤？<br>就因为是Live House的周年周边，也太辣眼睛了。但他们绝对不会提这一点，因为对自己不利。<br>在音乐和美术的场所里，没有一个能说到“很适合你”“不适合你”“这样不受欢迎哦？”的朋友的人，实在太多了。至少在日本是这样。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黑濑</span><p>45,000日元的签名装裱艺术印刷品。从这里开始位数变了。这条文案的真相是？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>我去一个稍微有点钱的人家里开派对时，有个人炫耀说：“这是带签名的。”<br>而且他还豪言，50,000日元以下的复制品都算便宜。我引用了他的话。<br>说真的，那家伙说的话空洞得不行，整个人就像个复制品。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黑濑</span><p>150,000日元的原创装裱绘画。最贵的这件，它的文案真相是？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>一样，是对他们的讽刺。<br>150,000日元的真品算便宜的。<br>把艺术当投资买的人挺多的吧，他们习惯投资了，所以仓库里有很多画。处理得也很粗糙。<br>但作为投资，70%是成功的，所以也算不错吧。</p><p>那里的人，人格面具都固化到侵蚀实体了，或者变成了活着的空壳，<br>所以私生活看起来真的很无聊。<br>靠炫富勉强每天在家里开派对，还有艺人什么的，但到场的所有人都是免费来当跨行业交流会做推销的。<br>一旦本人感冒了、生意失败了、被抓了，他们就会像小蜘蛛一样一哄而散。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黑濑</span><p>在长长滚动的尽头，是独角仙钥匙扣，2,000日元。只有这里画风一变，成了“同志的证明书”。那个的真相是？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>到这里为止的这些讽刺和现状之类的文案，我其实真的在某人的展览、演出场地或者家庭派对上，当闲聊讲过。<br>大多是向那些作者、艺术家，或者看起来很累、很无聊的人提起这个话题。<br>然后我们越聊这些讽刺越起劲，就越能感受到我们之间对“我们之外的人”的爱。<br>那种爱该叫什么我还不知道，到底是什么爱呢……？<br>它有种“同志的证明书”的感觉，但那部分还没法语言化，而且那是个语言化了也可惜的团块，所以暂时就设定成“讽刺的内容不会被深挖的同志”左右吧。</p></div>
+        <div class="iv-turn q"><span class="iv-who">黑濑</span><p>你觉得那种爱一旦有了名字，就会坏掉吗？</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>我觉得，如果是我自己、或者这次没被深挖的人拼命戴着它，它不会坏。或者，它会成为下一件作品吧？</p><p>但因为那是我、还有这次没被深挖的人，在某种程度上累了才能生出来的东西，如果给它起个名字、安定下来、同伴也多了起来，那么在脱离那份疲惫之后生出来的东西，也会通向变化吧？</p></div>
+      </div>
+    </article>
+
+    <p class="iv-back"><a class="back-link" href="#/wikipedia">← 返回维基百科风格页面</a></p>
+  </div>
+  <div class="lang-block" data-block="genz" hidden>
+    <article class="iv-article">
+      <p class="iv-kicker">INTERVIEW<span class="iv-kicker-no">PART 1</span></p>
+      <h1 class="iv-title">“THE WORK IS CLOSED. ALREADY. DONE.”<span class="iv-title-sub">— the saga of one artist planting her business cards in the most unhinged spots in the city</span></h1>
+      <div class="iv-meta">
+        <span><b>DATE</b>Dec 9, 2026</span>
+        <span><b>INTERVIEWER &amp; EDITOR</b>ASAHINA</span>
+        <span><b>INTERVIEWEE</b>dystopia-chan</span>
+      </div>
+      <p class="iv-lead">PART 1 of the dystopia-chan interview — the artist behind 404, an artwork that is literally a whole website. She printed 300 QR business cards and proceeded to plant them like cursed easter eggs: station toilets, dead between the hands of the Shinjuku lion, on top of some random stranger’s outdoor AC unit near Kabukicho. We got her talking about the drop spots, about the viewers who snip out one piece and take it home like loot, and about what she actually means when she says “I’ve already closed the work.” Spoiler: she means it.</p>
+      <button type="button" class="iv-toggle" data-iv-toggle data-open-label="Open the text" data-close-label="Close the text" aria-expanded="true" aria-controls="iv-body-1-genz"><span class="iv-toggle-label">Close the text</span><span class="iv-toggle-icon" aria-hidden="true">▾</span></button>
+      <div class="iv-dialogue" id="iv-body-1-genz">
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>So — 170 cards deep already. Where have you been dropping these things? Cafés? Stations? Be real with me: were there spots where you were like, “oh, it would be HILARIOUS to leave one here”?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Station toilets, statues, art museums, experimental music events, live houses, bike parking lots, street trees, on top of outdoor AC units, parking lots,</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>The statue one. WHOSE statue got blessed?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Dead center, right between the two hands of the lion statue in Shinjuku.</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Look<br>［Photo: Shinjuku’s Miraion in full Christmas mode, Santa hat and everything. One QR business card, parked right between its feet.］</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>And the museum one — where in the museum did you stash it?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>On the shelf where they keep the pamphlets.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>Okay, the station toilet. Where. In. The. Toilet.</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Where the toilet paper sits, in the accessible toilet at perfect grab-height, and in the women’s powder room.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>The street tree?? How do you even leave a card on a TREE?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>The tree had a crack in it, so I just shoved it in.</p><p>The crosswalk one, I just tossed it down all floaty and left it there.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>The one on top of the AC unit. Whose unit was that, please?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>No clue. Some stranger’s house.</p><p>Geography check: right near the yakuza apartment building in Kabukicho, Shinjuku.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>Experimental music event — how’d you pull that one off?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Pretended I was one of the performers.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>And the live houses?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Same thing.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>Bike parking lots and car parks — what was the cover story over there?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Pretending to look for my bike or my car.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>Mid-drop, did anyone ever talk to you? Catch you in the act?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>If someone talked to me, I just handed the card to that person.<br>Got found out plenty, especially at live houses.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>How many cards did you print in total, and how many are left?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Printed 300. Down to like half now.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>What kind of response would make you the happiest? A deep, serious analysis? Or a field report like “found one at the lion’s feet”?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Eh, not really interested, tbh!</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>Okay, then what ARE you interested in right now?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I’d love it if more people cut out a piece and took it home with them.</p><p>Like, snip out just Shirasu,<br>and boom, it’s a whole novel.</p><p>Snip out the back-and-forth with the math-obsessed guy,<br>and boom, it’s mathematics.</p><p>Whichever piece somebody takes home and cuts out — and then, on their side, thinks deep about it or makes it their own thing — that’s all I want.</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>In gaming terms it’s kinda Undertale,<br>except this side is NOT pushing its world or its cuteness on you anywhere near that hard,<br>so there’s room left for the viewer to act all high and mighty.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>If you yourself cut out exactly one piece of this site and took it home, which one would it be?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I’m too deep on the maker’s side — that’s honestly a brutal question.</p><p>And I think I’m someone who exists in way too many layers, or who can keep meditating inside those layers and stay parked in a state of nothingness forever.</p><p>So to even have the feeling or the idea of cutting out one piece, you’d need some selfish desire — and I have, like, basically none of that... I mean, the fact that I’m going around in circles this hard already kinda proves it’s not happening, right?</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>This site is a work that collects misreadings from people who “think they got it.” Flip it around — was there ever a reading that made you, the artist, go “okay, I’m actually GLAD they misread it that way”?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Hmm, I don’t rememb…</p><p>But there were like one or two.<br>And something shook in me!<br>Like a shiver-throb-GWAAAH kind of feeling.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>The person you’re looking for — the one who “detected an anomaly midway and stopped reading.” If you actually met them, face to face, what do you think you’d say?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I’d laugh.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>Any sign of the next work yet? A No. 03 vibe?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>There is. And I have zero plans to put it on this page.</p><p>I release like two works a week in all kinds of forms anyway, so rather than depend on this page — I’d like to close it up for it, I guess.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>I’m stuck on the shape of that “closing it up.” Like, place one last thing and then shut the door? Or just never touch it again and let it stand there as-is?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>At my speed — information-wise, idea-wise — there’s still like twenty times more I wanna write and do… but I don’t think anyone could keep up with that. Even now, watching the people who’ve seen the work in real life, I can keenly feel them NOT keeping up.</p><p>So I feel like I have to close the door on it myself, as my own setting: this work is closed.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>Will that “closed” get put somewhere on the site as a mark? Or do you close it with no mark, just as a setting inside you?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I won’t stamp it.</p><p>It’s a brand I put on myself so I don’t overwork — it’d be sad if readers misunderstood a mark that’s for me any more than they already do.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>Over the period you were making this site, what changed the most in YOU?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I’m normally an elite-level sleeper, like I sleep a LOT,<br>but I started waking up in the middle of the night and having nightmares,<br>and maybe fighting back against the nightmares in my sleep,<br>I was clenching my teeth, and I even threw my back out.</p><p>Crazy, right? The work itself was super fun, and it wasn’t a load on my brain at all — but while I slept, I was plainly getting force-quit, like: “You’re tired, aren’t you? Rest. I’ll cut your nerves for you, okay?” My nerves actually got shredded all at once, and my hands shook and went numb — it was rough!</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>But you know what — baths, sunlight, massage, the way you move your body, food, the music and people you take in — because my body broke down, I really came to understand how every single one of those acts on my nerves!<br>I think that strength and that awareness are huge. Though, well, the version of me who could live on baseless confidence alone might’ve been the strongest one of all.<br>But that’s only energy-strong, not strong overall. Now I feel like I’ve gotten thicker and stronger, all the way through.</p><p>(((((And I’m fine now, so don’t worry.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>Which one shocked you the most — like, “THAT affects the nerves THIS much??”</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Music. Because it’s easy to create resonance with.</p><p>And people in the shape I want.<br>Tons of information, so it’s a great deal.</p><p>Both of them are a wave-like resonance.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>Are there people who come trying to resonate with you?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Tons of them.<br>And they always fail, and they’re annoying and creepy, so I hate them.</p><p>People who actually end up resonating are more like someone you just happen to run into, right next to you.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>For the people who fail at resonating — what gives them away in the very first moment?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Um…… I can tell, but…<br>I can tell, but if I could almost pin it down in language, I think I’d have ended up making another work out of it.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>What music have you been listening to a lot lately?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Mostly I listen to frequency music,<br>or techno slowed down to 0.5× speed,<br>or breakcore at 0.25× speed,<br>and I sing along to it, I guess.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>When you sing along at 0.25× speed, are you singing the original song’s melody? Or something else that floats up from the stretched-out sounds?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Whatever comes to mind inside me — it comes out of my mouth on its own, so I don’t know. It feels like my voice comes out instead of breathing.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>You’ve been up all night — how are you spending the rest of today?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I wanna tidy my room,<br>I wanna draw pictures,<br>I wanna mess with instruments,<br>I wanna get nicely tired and take a nap.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>Instruments — which ones do you mess with?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>A modular synth, a sampler, a loop box and a vocoder, probably.<br>I’ll play with those for a while, and agonize over whether to buy a Kaoss Pad.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>What’s the biggest thing holding you back on the Kaoss Pad?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Where and how do I wanna use it!!!!<br>I wanna raise my own vision up first, and THEN buy it.</p><p>I have the money, and getting one right away would be easy, but with my current motivation I’d probably shove it into the back of a drawer and never touch it again.</p></div>
+        <div class="iv-turn q"><span class="iv-who">ASAHINA</span><p>When you wake up from the nap, what’s the first thing you wanna do?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Go back to sleep!<br>Back to sleep, chasing the sequel of the dream!!</p></div>
+      </div>
+    </article>
+
+<article class="iv-article">
+      <p class="iv-kicker">INTERVIEW<span class="iv-kicker-no">PART 2</span></p>
+      <h1 class="iv-title">“PUSHING YOU AWAY? BABY, THAT’S LOVE.”<span class="iv-title-sub">— the secret files behind the hidden goods’ most savage copy</span></h1>
+      <div class="iv-meta">
+        <span><b>DATE</b>Dec 10, 2026</span>
+        <span><b>INTERVIEWER &amp; EDITOR</b>KUROSE</span>
+        <span><b>INTERVIEWEE</b>dystopia-chan</span>
+      </div>
+      <p class="iv-lead">PART 2 of the dystopia-chan interview. Hidden on the back side of the site (👻 — yes, the ghost door) sits a goods page where every single item talks absolute trash to the person who came to buy it. “It pushes you away — but isn’t that love?” This time we went item by item, from the ¥500 sticker set all the way up to the one-of-a-kind ¥150,000 piece, and got the artist herself to spill the truth behind every line of copy.</p>
+      <button type="button" class="iv-toggle" data-iv-toggle data-open-label="Open the text" data-close-label="Close the text" aria-expanded="false" aria-controls="iv-body-2-genz"><span class="iv-toggle-label">Open the text</span><span class="iv-toggle-icon" aria-hidden="true">▾</span></button>
+      <div class="iv-dialogue" id="iv-body-2-genz" hidden>
+        <div class="iv-turn q"><span class="iv-who">KUROSE</span><p>Okay, let’s talk about that copy. It’s the EXACT opposite of normal “buy my stuff” copy. The ¥500 sticker set hits you with “come back after you’ve raised your communication skills,” and the ¥8,500 hoodie goes all the way to “notice they’re frenemies, idiot.” Why did you write it to shove away the very people who showed up to buy?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>It shoves them away, sure — but isn’t that love? Think it through one by one… or just ask me, and I’ll tell you the real story behind each.</p></div>
+        <div class="iv-turn q"><span class="iv-who">KUROSE</span><p>Then let’s start at the bottom. The cheapest item on the page: the ¥500 sticker set. It says “come back after you’ve raised your communication skills.” The cheapest product, rocking the most front-door energy of them all. Why “communication skills” — on a STICKER?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>With live-show merch and exhibition merch, the cheapest thing on the table is stickers, like ¥500, right?</p><p>First of all — I can’t stand those goods.</p><p>Compared to old-school Tokyo, the streets of Tokyo now are plastered with way, WAY more stickers. Put an old photo next to it and the difference is loud.<br>Granted, a lot of them are graffiti artists’ tags and stuff, turned into stickers and slapped up everywhere.</p><p>But seriously — what does everybody even DO with the band stickers and exhibition stickers they buy?<br>Back in the day, people stuck them all over their laptops like garbage, as a stand-in for an identity, or displayed them inside the backs of clear phone cases.</p><p>But bands? Once they go pro, their artistry basically never changes.<br>And somewhere along the way, it basically stops changing away from YOUR identity too, right?</p><p>So what do those stickers even MEAN? That’s the whole question.</p><p>And when it comes to actually buying one —<br>there are people who can’t afford the CD, the pamphlet, the tote bag or the hoodie, but a sticker? A sticker they can afford.</p><p>And most of the time, those people just want a tiny excuse to talk to the performer for like two seconds.<br>Which means a ¥500 sticker is basically an idol handshake ticket with a different hat on.<br>Real talk, that whole system makes my skin crawl.</p><p>Way better than that: I don’t want them wasting their money.<br>Or even better — I want them to get used to REAL communication and choose a life where they don’t buy that junk at all.<br>But for that, they need time to actually face themselves.</p><p>If you’re gonna spend that ¥500 anyway, I figured you’d get way more out of a first trial session of mentoring or coaching or one of those systems. For their weak little lives.<br>Well… whether a ¥500 trial coaching lesson turns out to be the real deal or a total dud is pure luck, and it depends on how the person takes it, though.</p></div>
+        <div class="iv-turn q"><span class="iv-who">KUROSE</span><p>Next up: the ¥2,000 poster set. A poster is something you hang in your room. What’s the real story behind THAT copy?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>First off, I’m pretty sure most of these people live in rentals.<br>Can people like that actually display a “poster” properly?<br>Do they even own a frame?<br>I can already see the future: the poster stays rolled up, abandoned in the corner of the room, and one day it gets crushed flat under a pile of other stuff.<br>So I roast the state of their room in advance — forget them buying the thing for MY profit, I’m out here worrying about whether their room gets cleaned up.</p></div>
+        <div class="iv-turn q"><span class="iv-who">KUROSE</span><p>The ¥3,800 embroidered cap. That copy somehow lands in “there are no ugly babies” territory. How do we get from a CAP to faces and looks? Connect the dots for me.</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>First, I believe “ugly” is not a state anybody is born in. It doesn’t exist at birth.<br>(My parents kept calling me “ugly” from the time I was little — but I always thought it was my parents whose HEARTS were ugly.)<br>Back in kindergarten, I found every single one of my classmates cute and precious.<br>But from elementary school on, my classmates started looking uglier and uglier to me, little by little.<br>Cheating, lying, sucking up, putting on fake smiles — making those lame choices, and somewhere along the way, outside their own awareness, turning those expressions into habits — I felt like by then they’d gotten so ugly they could never get back to their original beauty.</p><p>If you can drop ¥3,800, you’re a grown adult by now, so honestly? Most people are ugly in one way or another.<br>And caps — if somebody can wear one with the feeling and the mindset of “I’m gonna use this cap as a single accent to express my original beautiful face even MORE beautifully” — wouldn’t that person be absolutely wonderful?</p><p>The art school I used to go to banned bringing in canned coffee and canned juice.<br>The rule was basically: that can was designed commercially by somebody else — if you haven’t even thought about whether it suits the you of TODAY, if you haven’t even looked at it in the mirror, don’t you dare use it.<br>It meant: chase beauty in yourself THAT hard first — and only then do you earn the right to make beauty, to draw pictures.</p></div>
+        <div class="iv-turn q"><span class="iv-who">KUROSE</span><p>The ¥8,500 color-embroidered hoodie. This one’s copy is aggressive on a whole different PLANET. It goes as far as “notice they’re frenemies, idiot” and “you’d have figured it out by the time nobody wanted you, mo-ron.” Why does the hoodie get the maximum-strength version?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Well, duh — out of all the wearable goods, it’s priced the highest, so yeah, I left the tone STRONG on that one.<br>Back in the day, bone-structure diagnosis and personal-color analysis weren’t famous at all — not as techniques, not even as words, right?<br>Now the rules already exist: how to use the colors that suit you, what shapes of clothes do what.</p><p>Wear something different from your usual fit, and your friends will compliment you, I think. But they will NOT go so far as to compliment your personal beauty itself, will they?<br>Now wear a band tee you’ve got in common? Oh, they’ll praise that thing to the MOON.<br>But be real — a chubby old dude like that, wearing a tee with a super youth-coded design?<br>“It’s the live house’s anniversary merch” does NOT make it any less painful to look at. But nobody will ever point that out to him. Ever. Because it would put THEM at a disadvantage.<br>There are just way, WAY too many people around music and art who do not own a single friend who can say it all the way: “it suits you,” “it does NOT suit you,” “you’re not gonna be popular like that, you know?” At least in Japan.</p></div>
+        <div class="iv-turn q"><span class="iv-who">KUROSE</span><p>The ¥45,000 signed, framed art print. This is where the digits jump a level. What’s the real story behind this one’s copy?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>So I went to a home party at a slightly-rich person’s place, and there was this guy bragging, “It’s SIGNED.”<br>And then he flexed that replicas under ¥50,000 are cheap. So I quoted him.<br>Real talk — everything out of that guy’s mouth was so empty, so zero-content, the man himself was basically a replica of a human being.</p></div>
+        <div class="iv-turn q"><span class="iv-who">KUROSE</span><p>The ¥150,000 original framed painting. The most expensive thing on the page. Spill it — what’s the real story behind THIS copy?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Same energy — it’s irony aimed right at those people.<br>And honestly? ¥150,000 for the real thing is on the cheap side.<br>Plenty of people buy art as an investment, right? They’re investment-savvy, so their warehouses were stacked with paintings. Handled super rough, too.<br>But hey — as investments, like 70% of them worked out, so good for them, I guess.</p><p>Every single one of them, though — their persona had hardened so much it was eating away at the real person underneath, or they’d straight-up become hollow people, alive but empty —<br>so their private lives looked genuinely, painfully boring.<br>Sure, they flex their wealth and somehow throw home parties at their place basically every day, celebrities show up and all that — but everybody in that room is only there for free, working it like a cross-industry networking mixer.<br>And the second the host catches a cold, or a business flops, or they get arrested — poof. The whole thing scatters like baby spiders.</p></div>
+        <div class="iv-turn q"><span class="iv-who">KUROSE</span><p>And then, at the end of that marathon scroll, there it is: the beetle keyholder, ¥2,000. This is the ONLY spot where the whole vibe flips — “a certificate of comradeship.” What’s the real story there?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>Funny thing is, I’ve actually SAID all of this — the irony, the state of things, all of it — as plain small talk, in real life. At somebody’s exhibition, at a live venue, at a home party.<br>Usually I’d bring it up to the creators and artists themselves, or to the people who looked tired and bored out of their minds.<br>And the more we got hyped up talking through that irony, the more I could feel this love between us — a love aimed at everybody outside of us.<br>What that love is called, I still don’t know. What kind of love even IS it…?<br>It feels like a certificate of comradeship — but that part can’t be put into words yet, and it’s a lump too precious to burn on wording, so for now I’ve got it set at, like, “comrades whose irony doesn’t get picked apart.”</p></div>
+        <div class="iv-turn q"><span class="iv-who">KUROSE</span><p>That love — you think it breaks if somebody gives it a name?</p></div>
+        <div class="iv-turn a"><span class="iv-who">dystopia-chan</span><p>I’ve got a feeling that if I myself — or the people who didn’t get picked apart this time — wear it with everything we’ve got, it wouldn’t break. Or maybe it turns into the next work?</p><p>But see, the only reason me and the un-picked-apart crew can even create that thing is that we’re all tired to a certain degree — so if it gets a name, settles down, and the crew starts growing, then whatever gets created after stepping out of that tiredness might transform into something else entirely, you know?</p></div>
+      </div>
+    </article>
+
+    <p class="iv-back"><a class="back-link" href="#/wikipedia">← Back to the Wikipedia-style page (the serious one)</a></p>
+  </div>
+  </div><!-- /view-interview -->
 
 
   <!-- ================= COMMENTS PAGE ================= -->
@@ -8009,6 +8495,7 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
   var viewVisible = document.getElementById("view-visible");
   var viewMyartworks = document.getElementById("view-myartworks");
   var viewWikipedia = document.getElementById("view-wikipedia");
+  var viewInterview = document.getElementById("view-interview");
   var viewComments = document.getElementById("view-comments");
   var viewInvComments = document.getElementById("view-inverted-comments");
   var invCommentDetailViews = document.querySelectorAll(".inv-comment-detail");
@@ -8080,6 +8567,7 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
     if (viewVisible) viewVisible.hidden = name !== "visible";
     if (viewMyartworks) viewMyartworks.hidden = name !== "myartworks";
     if (viewWikipedia) viewWikipedia.hidden = name !== "wikipedia";
+    if (viewInterview) viewInterview.hidden = name !== "interview";
     if (viewComments) viewComments.hidden = name !== "comments";
     if (viewInvComments) viewInvComments.hidden = name !== "inverted-comments";
     for (var ivd=0; ivd<invCommentDetailViews.length; ivd++){ invCommentDetailViews[ivd].hidden = invCommentDetailViews[ivd].id !== "view-" + name; }
@@ -8187,6 +8675,7 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
     if (name === "comment-detail-46") document.title = "しらす — Comments";
     if (name === "myartworks") document.title = "404 — Works";
     if (name === "wikipedia") document.title = "404 (作品) — Works";
+    if (name === "interview") document.title = "インタビュー — Works";
     if (name === "ghost-goods") document.title = "グッズ — Works";
     if (name === "ghost-404") document.title = "404 — Works";
     if (name === "ghost-recyclable") document.title = "RECYCLABLE? — Works";
@@ -8196,6 +8685,33 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
       var invTitleIdx = name === "inverted-comment-detail" ? 0 : (parseInt(name.slice("inverted-comment-detail-".length), 10) - 1);
       if (APPROVED_COMMENTS[invTitleIdx]) document.title = APPROVED_COMMENTS[invTitleIdx].text + " — Comments";
     }
+  }
+  // Interview page (#/interview): each article is an accordion. The
+  // kicker, title, date/credit meta and lead always stay visible; the
+  // toggle button under the lead opens and closes that article's
+  // dialogue only, independently of the other article. The initial
+  // state (article 1 open, article 2 closed) is carried by the
+  // `hidden` attribute and aria-expanded in the markup. Each language
+  // version of the articles has its own buttons; a button's open/close
+  // wording comes from its data-open-label / data-close-label
+  // attributes, falling back to the Japanese wording when absent.
+  var ivToggleBtns = document.querySelectorAll("[data-iv-toggle]");
+  for (var ivtb = 0; ivtb < ivToggleBtns.length; ivtb++){
+    (function(btn){
+      var body = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!body) return;
+      function syncIvToggle(){
+        var open = !body.hidden;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        var lbl = btn.querySelector(".iv-toggle-label");
+        if (lbl) lbl.textContent = open ? (btn.getAttribute("data-close-label") || "本文を閉じる") : (btn.getAttribute("data-open-label") || "本文を開く");
+      }
+      btn.addEventListener("click", function(){
+        body.hidden = !body.hidden;
+        syncIvToggle();
+      });
+      syncIvToggle();
+    })(ivToggleBtns[ivtb]);
   }
   function invCommentViewForHash(h){
     var slug = (h || "").slice("#/inverted-comment/".length).split("/")[0].split("?")[0];
@@ -8234,6 +8750,8 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
       showView("myartworks");
     } else if (h.indexOf("#/wikipedia") === 0){
       showView("wikipedia");
+    } else if (h.indexOf("#/interview") === 0){
+      showView("interview");
     } else if (h.indexOf("#/work/visible") === 0){
       showView("visible");
     } else if (h.indexOf("#/work/") === 0){
@@ -9013,6 +9531,8 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
     showView("myartworks", false);
   } else if ((window.location.hash || "").indexOf("#/wikipedia") === 0){
     showView("wikipedia", false);
+  } else if ((window.location.hash || "").indexOf("#/interview") === 0){
+    showView("interview", false);
   } else if ((window.location.hash || "").indexOf("#/work/visible") === 0){
     showView("visible", false);
   } else if ((window.location.hash || "").indexOf("#/work/") === 0){
