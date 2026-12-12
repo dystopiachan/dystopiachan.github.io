@@ -8164,8 +8164,30 @@ Your prayer must be stronger than that of a person who has completed countless V
 Thank you. I will make the effort to keep on living. And I will place a prayer upon myself — a prayer to never forget your prayer.</div>
     <nav class="comment-pager" aria-label="Comment navigation">
       <a class="back-link comment-pager-prev" href="#/inverted-comment/mayonaka"><span data-i18n="prev_comment">← 前のコメント</span></a>
+      <a class="back-link comment-pager-next" href="#/inverted-comment/sspectrxm"><span data-i18n="next_comment">次のコメント →</span></a>
     </nav>
   </div><!-- /view-inverted-comment-detail-45 -->
+
+  <!-- ================= INVERTED COMMENT DETAIL: sspectrxm ================= -->
+  <div class="view inv-comment-detail" id="view-inverted-comment-detail-46" data-textsize="small" hidden>
+    <div class="work-toolbar">
+      <div class="back-bar">
+        <a class="back-link" href="#/inverted-comments">← <span data-i18n="back_comments">コメントへ戻る</span></a>
+      </div>
+    </div>
+    <div class="works-head">
+      <h2>sspectrxm</h2>
+    </div>
+    <div class="comment-detail-body">Your music is so interesting 🤣
+Just when I thought you had me dancing, near the end you suddenly made me watch something like a film.
+To me, in a trance from dancing, it gave a real tension — like someone's world lined up in formation like bomber planes. And it offered me those "boxes" together with a sense of safety.
+Today your job was DJing, so I couldn't taste that part.
+I'll listen to your tracks on my way home and at home. I wish people in this country could be confronted with this strange experience too.
+P.S. That ambient came up as a genre you like was, honestly, information I could deeply agree with, as an element of the music you make.</div>
+    <nav class="comment-pager" aria-label="Comment navigation">
+      <a class="back-link comment-pager-prev" href="#/inverted-comment/dev-null"><span data-i18n="prev_comment">← 前のコメント</span></a>
+    </nav>
+  </div><!-- /view-inverted-comment-detail-46 -->
 
   <!-- ================= CONTACT (shared) ================= -->
   <section class="block" id="contact">
@@ -8357,10 +8379,13 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
     if (viewName && viewName.indexOf("inverted-comment-detail") === 0){
       var idx = viewName === "inverted-comment-detail" ? 0 : (parseInt(viewName.slice("inverted-comment-detail-".length), 10) - 1);
       if (!(idx >= 0)) idx = 0;
-      var frontView = idx === 0 ? "comment-detail" : "comment-detail-" + (idx + 1);
+      // The 46th back-side entry (idx 45) is sspectrxm: しらす (front
+      // index 45) has no back-side reply, so it maps to front index 46.
+      var frontIdx = idx === 45 ? 46 : idx;
+      var frontView = frontIdx === 0 ? "comment-detail" : "comment-detail-" + (frontIdx + 1);
       var frontHash = "#/comments";
       try {
-        if (typeof APPROVED_COMMENTS !== "undefined" && APPROVED_COMMENTS && APPROVED_COMMENTS[idx] && APPROVED_COMMENTS[idx].href) frontHash = APPROVED_COMMENTS[idx].href;
+        if (typeof APPROVED_COMMENTS !== "undefined" && APPROVED_COMMENTS && APPROVED_COMMENTS[frontIdx] && APPROVED_COMMENTS[frontIdx].href) frontHash = APPROVED_COMMENTS[frontIdx].href;
       } catch (e) {}
       return { view:frontView, hash:frontHash };
     }
@@ -8844,6 +8869,7 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
     if (name === "inverted-comments") document.title = "Comments — Works";
     if (name.indexOf("inverted-comment-detail") === 0){
       var invTitleIdx = name === "inverted-comment-detail" ? 0 : (parseInt(name.slice("inverted-comment-detail-".length), 10) - 1);
+      if (invTitleIdx === 45) invTitleIdx = 46; // sspectrxm; しらす has no back-side reply
       if (APPROVED_COMMENTS[invTitleIdx]) document.title = APPROVED_COMMENTS[invTitleIdx].text + " — Comments";
     }
   }
@@ -8876,8 +8902,9 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
   }
   function invCommentViewForHash(h){
     var slug = (h || "").slice("#/inverted-comment/".length).split("/")[0].split("?")[0];
-    for (var ix=0; ix<Math.min(APPROVED_COMMENTS.length, 45); ix++){
-      if (APPROVED_COMMENTS[ix].href === "#/comment/" + slug) return ix === 0 ? "inverted-comment-detail" : "inverted-comment-detail-" + (ix + 1);
+    for (var pos=0; pos<46; pos++){
+      var ix = pos === 45 ? 46 : pos; // sspectrxm; しらす (45) and sspectrxm-2 (47) have no back-side reply
+      if (APPROVED_COMMENTS[ix] && APPROVED_COMMENTS[ix].href === "#/comment/" + slug) return pos === 0 ? "inverted-comment-detail" : "inverted-comment-detail-" + (pos + 1);
     }
     return "inverted-comment-detail";
   }
@@ -9205,10 +9232,12 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
     { text: "sspectrxm", href: "#/comment/sspectrxm" },
     { text: "sspectrxm", href: "#/comment/sspectrxm-2" }
   ];
-  // The back (inverted) side still holds only the first 45 comments:
-  // しらす (the 46th) and the two sspectrxm comments after it have no
-  // back-side reply yet, so the inverted list,
-  // its random button and its detail routing all stop at 45.
+  // The back (inverted) side holds the first 45 comments plus one
+  // reply to sspectrxm (front index 46): しらす (front index 45) has
+  // no back-side reply and never appears there, and the second
+  // sspectrxm comment (front index 47) has none either. So the
+  // inverted list, its random button and its detail routing cover
+  // front indices 0-44 and 46, in that order.
   var randomCommentBtn = document.getElementById("randomCommentBtn");
   if (randomCommentBtn){
     randomCommentBtn.addEventListener("click", function(){
@@ -9218,7 +9247,7 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
       if (target && target.href) window.location.hash = target.href;
     });
   }
-  // ---- Inverted comments page (裏ver専用): same 45 names, same order as the
+  // ---- Inverted comments page (裏ver専用): the first 45 names in the
   // normal comments page, but every link stays inside the inverted family.
   // The detail bodies are placeholders for now — the artist's own words will
   // be written into the view-inverted-comment-detail* blocks one by one. ----
@@ -9226,7 +9255,7 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
   var randomInvCommentBtn = document.getElementById("randomInvCommentBtn");
   if (randomInvCommentBtn){
     randomInvCommentBtn.addEventListener("click", function(){
-      var invPool = APPROVED_COMMENTS.slice(0, 45);
+      var invPool = APPROVED_COMMENTS.slice(0, 45).concat(APPROVED_COMMENTS[46] ? [APPROVED_COMMENTS[46]] : []);
       if (!invPool.length) return;
       var idx = Math.floor(Math.random() * invPool.length);
       window.location.hash = invCommentHref(invPool[idx]);
@@ -9235,7 +9264,7 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
   function fillInvCpList(list){
     if (!list) return;
     list.innerHTML = "";
-    for (var i=0;i<Math.min(APPROVED_COMMENTS.length, 45);i++){
+    for (var i=0;i<46;i++){
       (function(c){
         var li = document.createElement("li");
         li.className = "comment-card";
@@ -9256,7 +9285,7 @@ Thank you. I will make the effort to keep on living. And I will place a prayer u
         link.appendChild(larr);
         li.appendChild(link);
         list.appendChild(li);
-      })(APPROVED_COMMENTS[i]);
+      })(APPROVED_COMMENTS[i === 45 ? 46 : i]);
     }
   }
   function renderInvCpList(){
