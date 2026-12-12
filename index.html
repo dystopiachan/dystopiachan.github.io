@@ -8186,8 +8186,30 @@ I'll listen to your tracks on my way home and at home. I wish people in this cou
 P.S. That ambient came up as a genre you like was, honestly, information I could deeply agree with, as an element of the music you make.</div>
     <nav class="comment-pager" aria-label="Comment navigation">
       <a class="back-link comment-pager-prev" href="#/inverted-comment/dev-null"><span data-i18n="prev_comment">← 前のコメント</span></a>
+      <a class="back-link comment-pager-next" href="#/inverted-comment/sspectrxm-2"><span data-i18n="next_comment">次のコメント →</span></a>
     </nav>
   </div><!-- /view-inverted-comment-detail-46 -->
+
+  <!-- ================= INVERTED COMMENT DETAIL: sspectrxm (2) ================= -->
+  <div class="view inv-comment-detail" id="view-inverted-comment-detail-47" data-textsize="small" hidden>
+    <div class="work-toolbar">
+      <div class="back-bar">
+        <a class="back-link" href="#/inverted-comments">← <span data-i18n="back_comments">コメントへ戻る</span></a>
+      </div>
+    </div>
+    <div class="works-head">
+      <h2>sspectrxm</h2>
+    </div>
+    <div class="comment-detail-body">I think your heart is the beautiful one — being able to say "you have a beautiful mind" to an author who made that kind of irony and black jokes.
+
+Right now I'm on the train home, reading the manga you drew.
+I'm reading it while translating, but I really understand its world and what you want to convey.
+And yet, sometimes I get drawn into the pictures in the in-between scenes that don't mean anything.
+There's so much space there. It's scenery I saw all too much when I was homeless, but the beauty of the loneliness and sorrow in your drawings is just too beautiful.</div>
+    <nav class="comment-pager" aria-label="Comment navigation">
+      <a class="back-link comment-pager-prev" href="#/inverted-comment/sspectrxm"><span data-i18n="prev_comment">← 前のコメント</span></a>
+    </nav>
+  </div><!-- /view-inverted-comment-detail-47 -->
 
   <!-- ================= CONTACT (shared) ================= -->
   <section class="block" id="contact">
@@ -8379,9 +8401,10 @@ P.S. That ambient came up as a genre you like was, honestly, information I could
     if (viewName && viewName.indexOf("inverted-comment-detail") === 0){
       var idx = viewName === "inverted-comment-detail" ? 0 : (parseInt(viewName.slice("inverted-comment-detail-".length), 10) - 1);
       if (!(idx >= 0)) idx = 0;
-      // The 46th back-side entry (idx 45) is sspectrxm: しらす (front
-      // index 45) has no back-side reply, so it maps to front index 46.
-      var frontIdx = idx === 45 ? 46 : idx;
+      // The 46th and 47th back-side entries (idx 45, 46) are the two
+      // sspectrxm replies: しらす (front index 45) has no back-side
+      // reply, so they map to front indices 46 and 47.
+      var frontIdx = idx === 45 ? 46 : (idx === 46 ? 47 : idx);
       var frontView = frontIdx === 0 ? "comment-detail" : "comment-detail-" + (frontIdx + 1);
       var frontHash = "#/comments";
       try {
@@ -8870,6 +8893,7 @@ P.S. That ambient came up as a genre you like was, honestly, information I could
     if (name.indexOf("inverted-comment-detail") === 0){
       var invTitleIdx = name === "inverted-comment-detail" ? 0 : (parseInt(name.slice("inverted-comment-detail-".length), 10) - 1);
       if (invTitleIdx === 45) invTitleIdx = 46; // sspectrxm; しらす has no back-side reply
+      else if (invTitleIdx === 46) invTitleIdx = 47; // sspectrxm (2)
       if (APPROVED_COMMENTS[invTitleIdx]) document.title = APPROVED_COMMENTS[invTitleIdx].text + " — Comments";
     }
   }
@@ -8902,8 +8926,8 @@ P.S. That ambient came up as a genre you like was, honestly, information I could
   }
   function invCommentViewForHash(h){
     var slug = (h || "").slice("#/inverted-comment/".length).split("/")[0].split("?")[0];
-    for (var pos=0; pos<46; pos++){
-      var ix = pos === 45 ? 46 : pos; // sspectrxm; しらす (45) and sspectrxm-2 (47) have no back-side reply
+    for (var pos=0; pos<47; pos++){
+      var ix = pos === 45 ? 46 : (pos === 46 ? 47 : pos); // sspectrxm x2; しらす (45) has no back-side reply
       if (APPROVED_COMMENTS[ix] && APPROVED_COMMENTS[ix].href === "#/comment/" + slug) return pos === 0 ? "inverted-comment-detail" : "inverted-comment-detail-" + (pos + 1);
     }
     return "inverted-comment-detail";
@@ -9232,12 +9256,11 @@ P.S. That ambient came up as a genre you like was, honestly, information I could
     { text: "sspectrxm", href: "#/comment/sspectrxm" },
     { text: "sspectrxm", href: "#/comment/sspectrxm-2" }
   ];
-  // The back (inverted) side holds the first 45 comments plus one
-  // reply to sspectrxm (front index 46): しらす (front index 45) has
-  // no back-side reply and never appears there, and the second
-  // sspectrxm comment (front index 47) has none either. So the
+  // The back (inverted) side holds the first 45 comments plus two
+  // replies to sspectrxm (front indices 46 and 47): しらす (front
+  // index 45) has no back-side reply and never appears there. So the
   // inverted list, its random button and its detail routing cover
-  // front indices 0-44 and 46, in that order.
+  // front indices 0-44, 46 and 47, in that order.
   var randomCommentBtn = document.getElementById("randomCommentBtn");
   if (randomCommentBtn){
     randomCommentBtn.addEventListener("click", function(){
@@ -9255,7 +9278,7 @@ P.S. That ambient came up as a genre you like was, honestly, information I could
   var randomInvCommentBtn = document.getElementById("randomInvCommentBtn");
   if (randomInvCommentBtn){
     randomInvCommentBtn.addEventListener("click", function(){
-      var invPool = APPROVED_COMMENTS.slice(0, 45).concat(APPROVED_COMMENTS[46] ? [APPROVED_COMMENTS[46]] : []);
+      var invPool = APPROVED_COMMENTS.slice(0, 45).concat(APPROVED_COMMENTS.slice(46, 48));
       if (!invPool.length) return;
       var idx = Math.floor(Math.random() * invPool.length);
       window.location.hash = invCommentHref(invPool[idx]);
@@ -9264,7 +9287,7 @@ P.S. That ambient came up as a genre you like was, honestly, information I could
   function fillInvCpList(list){
     if (!list) return;
     list.innerHTML = "";
-    for (var i=0;i<46;i++){
+    for (var i=0;i<47;i++){
       (function(c){
         var li = document.createElement("li");
         li.className = "comment-card";
@@ -9285,7 +9308,7 @@ P.S. That ambient came up as a genre you like was, honestly, information I could
         link.appendChild(larr);
         li.appendChild(link);
         list.appendChild(li);
-      })(APPROVED_COMMENTS[i === 45 ? 46 : i]);
+      })(APPROVED_COMMENTS[i === 45 ? 46 : (i === 46 ? 47 : i)]);
     }
   }
   function renderInvCpList(){
