@@ -9195,20 +9195,34 @@ There's so much space there. It's scenery I saw all too much when I was homeless
       else if (href === "#goods"){
         // goods section lives on the home view: go home first if on a work page, then scroll
         e.preventDefault();
+        // Scroll so the GOODS heading lands just below the sticky
+        // header, whose height varies with wrapping (and grows in
+        // 👻 mode, where the goods-language row appears) — a fixed
+        // scroll-margin-top cannot cover every case, so measure the
+        // header at press time.
+        var scrollToGoods = function(){
+          var g = document.getElementById("goods");
+          if (!g) return;
+          var bar = document.querySelector(".topbar");
+          var offset = (bar ? bar.offsetHeight : 0) + 12;
+          var y = g.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - offset;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        };
         if (inInvertedFamily){
           // The goods section sits on the shared works-index view, so
           // inside the inverted family the press shows that same index
           // AS the inverted view and scrolls — it must not route
           // through showView("home"), which would clear the inversion.
+          // The hash is updated with replaceState, exactly as on the
+          // front side: assigning location.hash here fired hashchange,
+          // whose routeFromHash -> showView("inverted") scrolled back
+          // to the top and cancelled the smooth scroll to GOODS.
           var wasInvertedMain = currentView === "inverted";
           if (!wasInvertedMain){
-            if ((window.location.hash || "") === "#/inverted") showView("inverted", false);
-            else { window.location.hash = "#/inverted"; showView("inverted", false); }
+            showView("inverted", false);
+            history.replaceState(null, "", "#/inverted");
           }
-          setTimeout(function(){
-            var gi = document.getElementById("goods");
-            if (gi) gi.scrollIntoView({behavior:"smooth", block:"start"});
-          }, wasInvertedMain ? 0 : 30);
+          setTimeout(scrollToGoods, wasInvertedMain ? 0 : 30);
           return;
         }
         var wasHomeG = currentView === "home";
@@ -9216,10 +9230,7 @@ There's so much space there. It's scenery I saw all too much when I was homeless
           showView("home", false);
           history.replaceState(null, "", "#/works");
         }
-        setTimeout(function(){
-          var g = document.getElementById("goods");
-          if (g) g.scrollIntoView({behavior:"smooth", block:"start"});
-        }, wasHomeG ? 0 : 30);
+        setTimeout(scrollToGoods, wasHomeG ? 0 : 30);
       }
       else if (href === "#contact"){
         // contact is shared and always visible: just scroll. It is the
