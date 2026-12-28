@@ -200,6 +200,16 @@
     font-family:"Oswald",sans-serif;font-size:clamp(17px,4.4vw,26px);font-weight:600;letter-spacing:.02em;color:var(--tiffany);
     word-break:break-all;text-decoration:none;border-bottom:6px double var(--pink);
   }
+  /* Inverted (👻) top page only: the PRODUCED BY credit sits after the
+     shared contact section, at the very bottom of #/inverted. It is
+     hidden in the markup and showView unhides it only for the
+     "inverted" view, so neither the front top page nor any other
+     back page ever shows it. */
+  .inv-produced-by{margin:36px 0 0;text-align:center;font-family:"Oswald",sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;line-height:1.6}
+  .inv-produced-by[hidden]{display:none !important}
+  .inv-produced-by a{display:inline-block;padding:8px 4px;color:var(--ink-soft);text-decoration:none}
+  .inv-produced-by a:hover{color:var(--tiffany);text-decoration:underline}
+  .inv-produced-by a:focus-visible{outline:3px solid var(--tiffany);outline-offset:2px}
   .lang-block[hidden]{display:none !important}
   .view[hidden]{display:none !important}
   /* ---------- hidden inverted view (reached only via the contact e-mail address):
@@ -4392,6 +4402,7 @@ Actual understanding　　: Unmeasurable</p>
       <ul>
         <li><a href="#/works">このサイトのトップ</a></li>
         <li><a href="#/interview">ディストピアちゃん インタビュー（2026年12月9日・10日）</a></li>
+        <li><a href="https://speculative404.github.io/" target="_blank" rel="noopener">speculative404 — 存在しないはずのものを、探しにいくゲーム会社（ディストピアちゃんのゲーム会社サイト）</a></li>
       </ul>
     </div>
     <div class="lang-block" data-block="en" hidden>
@@ -4582,6 +4593,7 @@ Actual understanding　　: Unmeasurable</p>
       <ul>
         <li><a href="#/works">Top of this site</a></li>
         <li><a href="#/interview">Interview with dystopia-chan (December 9–10, 2026)</a></li>
+        <li><a href="https://speculative404.github.io/" target="_blank" rel="noopener">speculative404 — a game company in search of things that shouldn't exist (dystopia-chan's game company site)</a></li>
       </ul>
     </div>
 
@@ -4773,6 +4785,7 @@ Actual understanding　　: Unmeasurable</p>
       <ul>
         <li><a href="#/works">本网站首页</a></li>
         <li><a href="#/interview">dystopia-chan 访谈（2026年12月9日・10日）</a></li>
+        <li><a href="https://speculative404.github.io/" target="_blank" rel="noopener">speculative404 —— 去寻找本不应存在之物的游戏公司（dystopia-chan 的游戏公司网站）</a></li>
       </ul>
     </div>
     <div class="lang-block" data-block="z" hidden>
@@ -4963,6 +4976,7 @@ Actual understanding　　: Unmeasurable</p>
       <ul>
         <li><a href="#/works">このサイトのトップ</a></li>
         <li><a href="#/interview">ディストピアちゃんのインタビュー（2026年12月9日・10日）ガチで読んでほしいやつ</a></li>
+        <li><a href="https://speculative404.github.io/" target="_blank" rel="noopener">speculative404 — 存在しないはずのものを探しにいくゲーム会社、ディストピアちゃんのやつ。まじで遊べる</a></li>
       </ul>
     </div>
     <div class="lang-block" data-block="genz" hidden>
@@ -5153,6 +5167,7 @@ Actual understanding　　: Unmeasurable</p>
       <ul>
         <li><a href="#/works">Top of this site</a></li>
         <li><a href="#/interview">THE DYSTOPIA-CHAN INTERVIEW (December 9–10, 2026) — she really said all of that, no cap</a></li>
+        <li><a href="https://speculative404.github.io/" target="_blank" rel="noopener">speculative404 — the game company hunting for things that shouldn't exist (dystopia-chan's game company site, no cap)</a></li>
       </ul>
     </div>
 
@@ -8361,6 +8376,9 @@ _
     </div>
   </section>
 
+  <!-- ================= INVERTED TOP ONLY (裏トップ #/inverted の一番下、連絡先の下。showView が inverted のときだけ表示する) ================= -->
+  <p class="inv-produced-by" id="invProducedBy" hidden><a href="https://speculative404.github.io/" target="_blank" rel="noopener">PRODUCED BY SPECULATIVE404.</a></p>
+
 </main>
 
 <script>
@@ -8975,6 +8993,11 @@ _
     // the current language tab becomes the selected channel again.
     var isInvertedView = name === "inverted" || name === "ghost-goods" || name === "ghost-404" || name === "ghost-recyclable" || name === "ghost-visible-unknown" || name === "inverted-comments" || name.indexOf("inverted-comment-detail") === 0;
     document.documentElement.classList.toggle("inverted-mode", isInvertedView);
+    // The PRODUCED BY SPECULATIVE404. credit belongs to the inverted
+    // top page alone — not the front top page and not the other back
+    // pages — so it is unhidden only for the "inverted" view itself.
+    var invProducedBy = document.getElementById("invProducedBy");
+    if (invProducedBy) invProducedBy.hidden = name !== "inverted";
     if (isInvertedView && !ghostMode) setGhostMode(true);
     if (!isInvertedView && ghostMode) setGhostMode(false);
     // Channel indication in the language bar: while 👻 is selected no
